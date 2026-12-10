@@ -4,258 +4,570 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Clínica Lilian Vilarino — Estética avançada e integrativa · Jaraguá, BH (prévia)</title>
-<meta name="description" content="Clínica Lilian Vilarino, estética avançada e integrativa no Jaraguá, Belo Horizonte. Agende pelo WhatsApp.">
+<title>Clínica Lilian Vilarino · Estética avançada e integrativa no Jaraguá, BH</title>
+<meta name="description" content="Depilação a laser, spa facial, emagrecimento e modelagem corporal no Jaraguá, Belo Horizonte. Agende pelo WhatsApp (31) 99503-6040.">
+<meta name="theme-color" content="#163A34">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23163A34'/%3E%3Cpath d='M16 5v22' stroke='%23F3B496' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" imagesrcset="images/toque-facial-800.webp 800w, images/toque-facial-1400.webp 1400w, images/toque-facial-2200.webp 2200w" imagesizes="(min-width:1400px) 1320px, 94vw" fetchpriority="high">
 <style>
 :root{
-  --ameixa-noturna:#241A2B;
-  --ameixa-elevada:#33263C;
-  --luz-ambar:#F0B47C;
-  --pele-clara:#F4E7DD;
-  --malva-nevoa:#B9A6BC;
-  --ambar-fundo:#7A4E36;
-
-  --fonte:"Bricolage Grotesque", "Trebuchet MS", sans-serif;
-  --t-0:.8rem; --t-1:1.0625rem; --t-2:1.333rem; --t-3:1.777rem; --t-4:2.369rem; --t-5:3.157rem;
-  --t-display:clamp(4.2rem, 13vw, 11.5rem);
-
-  --esp-1:.5rem; --esp-2:1rem; --esp-3:1.5rem; --esp-4:2.5rem; --esp-5:4rem; --esp-6:6.5rem;
-  --raio-botao:2px; --raio-moldura:0;
-  --larg:76rem;
-  --passada:1.4s;
-  --parada:64%;  /* onde a linha de luz para: a pele "tratada" fica à esquerda */
-  --resto:36%;
+  --porcelana:#F2F3EF; --nevoa:#DDE5E0; --eucalipto:#163A34; --folha:#2E5B52; --grafite:#1F2A27; --luz:#F3B496;
+  --eucalipto-claro:#BFD2CA; --filete:rgba(22,58,52,.14);
+  --f-titulo:"Newsreader", Georgia, "Times New Roman", serif;
+  --f-texto:"Figtree", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --t-peq:.8125rem; --raio:6px;
+  --env:min(1320px, 100% - 2*clamp(1.15rem, 4vw, 3.5rem));
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--ameixa-noturna);color:var(--pele-clara);
-  font-family:var(--fonte);font-size:var(--t-1);line-height:1.6;
-  font-variation-settings:"wdth" 100;
-}
-a{color:var(--pele-clara);text-underline-offset:.2em;text-decoration-thickness:1px}
-a:hover{color:var(--luz-ambar)}
-:focus-visible{outline:2px solid var(--luz-ambar);outline-offset:3px}
-.pular{position:absolute;left:-999px;top:0}
-.pular:focus{left:1rem;top:1rem;background:var(--luz-ambar);color:var(--ameixa-noturna);padding:.5rem 1rem;z-index:10}
-.wrap{max-width:var(--larg);margin:0 auto;padding:0 var(--esp-3)}
-.medida{max-width:38rem}
-.confirmar{color:var(--malva-nevoa);font-size:var(--t-0);border-bottom:1px dashed var(--malva-nevoa)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--porcelana);color:var(--grafite);font-family:var(--f-texto);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-titulo);font-weight:350;margin:0;line-height:1.06;letter-spacing:-.015em;color:var(--eucalipto);font-optical-sizing:auto;text-wrap:balance}
+p{margin:0}
+.env{width:var(--env);margin-inline:auto}
+.pular{position:absolute;left:-999px;top:.5rem;background:var(--eucalipto);color:var(--porcelana);padding:.6rem 1rem;border-radius:var(--raio);z-index:50}
+.pular:focus{left:.75rem}
+:focus-visible{outline:2px solid var(--folha);outline-offset:3px;border-radius:3px}
+.escuro :focus-visible{outline-color:var(--luz)}
 
-/* topo */
-.topo{border-bottom:1px solid var(--ameixa-elevada)}
-.topo .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-top:1rem;padding-bottom:1rem}
-.marca{font-weight:600;letter-spacing:-.01em}
-.topo a.fone{color:var(--malva-nevoa);text-decoration:none;font-size:.95rem}
-.topo a.fone:hover{color:var(--luz-ambar)}
+/* botões */
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.1rem;padding:.8rem 1.45rem;border-radius:999px;font:600 1rem/1.1 var(--f-texto);text-decoration:none;border:1.5px solid var(--eucalipto);background:var(--eucalipto);color:var(--porcelana);transition:transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;white-space:nowrap}
+.botao svg{width:1.2rem;height:1.2rem;flex:none}
+.botao:hover{transform:translateY(-1px);box-shadow:0 8px 22px -12px rgba(22,58,52,.55)}
+.botao.contorno{background:transparent;color:var(--eucalipto)}
+.botao.contorno:hover{background:rgba(22,58,52,.06)}
+.botao.luz{background:var(--luz);border-color:var(--luz);color:var(--eucalipto)}
+.botao.luz:hover{background:#F7C6AD;border-color:#F7C6AD}
+.link-seta{font-weight:600;color:var(--folha);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;transition:color .2s}
+.link-seta:hover{color:var(--eucalipto)}
 
-/* botão: um verbo no fluxo todo */
-.botao{
-  display:inline-flex;align-items:center;gap:.6rem;
-  background:var(--luz-ambar);color:var(--ameixa-noturna);
-  font-weight:650;font-size:var(--t-1);text-decoration:none;
-  padding:.95rem 1.5rem;border-radius:var(--raio-botao);
-}
-.botao:hover{color:var(--ameixa-noturna);background:var(--pele-clara)}
-.botao svg{width:1.15rem;height:1.15rem;flex:none}
+/* cabeçalho */
+.topo{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.15rem}
+.marca{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--eucalipto)}
+.marca svg{width:1.9rem;height:1.9rem;flex:none}
+.marca span{display:grid;line-height:1.1}
+.marca b{font:400 1.3rem/1.05 var(--f-titulo);letter-spacing:-.005em}
+.marca small{font-size:.72rem;letter-spacing:.06em;color:var(--folha);margin-top:.18rem;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2rem);font-size:.9375rem}
+.nav a:not(.botao){text-decoration:none;color:var(--grafite);padding-block:.3rem;border-bottom:1px solid transparent;transition:border-color .2s}
+.nav a:not(.botao):hover{border-color:var(--folha)}
+.nav .botao{min-height:2.6rem;padding:.55rem 1.1rem;font-size:.9375rem}
 
-/* hero dividido 7/5 */
-.hero{display:grid;grid-template-columns:7fr 5fr;min-height:min(86vh,46rem);border-bottom:1px solid var(--ameixa-elevada)}
-.hero-texto{padding:var(--esp-6) var(--esp-4) var(--esp-5) max(var(--esp-3), calc((100vw - var(--larg))/2 + var(--esp-3)));display:flex;flex-direction:column;justify-content:flex-end}
-.nome{
-  margin:0;font-size:var(--t-display);line-height:.92;letter-spacing:-.02em;
-  font-weight:300;font-variation-settings:"wdth" 75, "opsz" 96;
-}
-.nome span{display:block}
-.descritor{margin:var(--esp-3) 0 0;font-size:var(--t-3);line-height:1.2;font-weight:400;font-variation-settings:"wdth" 85;max-width:20ch}
-.local-curto{margin:var(--esp-2) 0 var(--esp-4);color:var(--malva-nevoa)}
-.hero-painel{position:relative;background:var(--ameixa-elevada);overflow:hidden}
-.hero-painel svg.campo{position:absolute;inset:0;width:100%;height:100%}
-/* os pontos usam os hex dos tokens direto no SVG (pattern não herda CSS): #7A4E36 = âmbar fundo, #F0B47C = luz âmbar */
-.aceso-g{clip-path:inset(0 var(--resto) 0 0)}
-.linha-luz{
-  position:absolute;top:0;bottom:0;left:var(--parada);width:2px;
-  background:var(--luz-ambar);
-  box-shadow:0 0 18px 4px rgba(240,180,124,.55);
-}
-.legenda-painel{position:absolute;left:var(--esp-3);bottom:var(--esp-3);right:var(--esp-3);margin:0;color:var(--malva-nevoa);font-size:var(--t-0);max-width:24ch}
-
-/* a passada de luz (única sequência de movimento) */
+/* herói */
+.heroi{padding-top:clamp(1rem,2.4vw,2.25rem)}
+.heroi-texto{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(2rem,5vw,5.5rem);align-items:end}
+.onde{display:flex;align-items:center;gap:.6rem;font-size:.9375rem;font-weight:500;color:var(--folha);margin-bottom:1.1rem}
+.onde::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--luz);box-shadow:0 0 0 4px rgba(243,180,150,.28)}
+.heroi h1{font-size:clamp(2.45rem,1.35rem + 3.7vw,4.6rem);line-height:1.02;font-weight:330;max-width:15ch}
+.heroi h1 em{font-style:italic;font-weight:300}
+.heroi-lado p{max-width:38ch;color:var(--grafite)}
+.acoes{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.faixa{position:relative;margin-top:clamp(1.5rem,2.8vw,2.25rem);height:clamp(300px,64vh,620px);border-radius:var(--raio);overflow:hidden;background:var(--nevoa)}
+.faixa img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.faixa .linha{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--luz);box-shadow:0 0 14px 3px rgba(243,180,150,.85),0 0 46px 10px rgba(243,180,150,.35);opacity:0;pointer-events:none}
+.rotulo{position:absolute;right:.75rem;bottom:.75rem;font-size:.72rem;letter-spacing:.02em;color:var(--grafite);background:rgba(242,243,239,.86);padding:.2rem .55rem;border-radius:999px;backdrop-filter:blur(4px)}
 @media (prefers-reduced-motion:no-preference){
-  .nome{animation:escrever var(--passada) cubic-bezier(.6,.05,.3,1) .2s both}
-  .aceso-g{animation:acender var(--passada) cubic-bezier(.6,.05,.3,1) .2s both}
-  .linha-luz{animation:passar var(--passada) cubic-bezier(.6,.05,.3,1) .2s both}
+  .faixa img{animation:revela 1.5s cubic-bezier(.65,0,.35,1) .25s both}
+  .faixa .linha{animation:varre 1.5s cubic-bezier(.65,0,.35,1) .25s both}
 }
-@keyframes escrever{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes acender{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 var(--resto) 0 0)}}
-@keyframes passar{from{left:0}to{left:var(--parada)}}
+@keyframes revela{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes varre{0%{left:0;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:calc(100% - 2px);opacity:0}}
 
-/* prova */
-.prova{border-bottom:1px solid var(--ameixa-elevada)}
-.prova .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem;padding-top:var(--esp-4);padding-bottom:var(--esp-4)}
-.prova .nota{font-size:var(--t-5);line-height:1;font-weight:500;color:var(--luz-ambar);font-variation-settings:"wdth" 75}
-.prova .texto{font-size:var(--t-2)}
-.prova .fonte{flex-basis:100%;color:var(--malva-nevoa);font-size:var(--t-0)}
+/* seções */
+section{scroll-margin-top:1rem}
+.secao{padding-block:clamp(4.5rem,9vw,8rem)}
+.cabeca{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem;align-items:end;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.cabeca h2{font-size:clamp(2rem,1.4rem + 2.2vw,3.1rem)}
+.cabeca p{max-width:44ch;color:var(--folha)}
 
-/* serviços: lista tipográfica */
-section{padding:var(--esp-6) 0}
-h2{margin:0 0 var(--esp-4);font-size:var(--t-4);line-height:1.1;font-weight:400;font-variation-settings:"wdth" 80;letter-spacing:-.01em}
-.intro{margin:-1.5rem 0 var(--esp-4);color:var(--malva-nevoa)}
-.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--ameixa-elevada)}
-.lista li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--esp-3);align-items:baseline;padding:var(--esp-3) 0;border-bottom:1px solid var(--ameixa-elevada)}
-.lista .serv{font-size:var(--t-3);line-height:1.15;font-weight:350;font-variation-settings:"wdth" 82}
-.lista .det{color:var(--malva-nevoa);font-size:.95rem}
+/* tratamentos: galeria escalonada */
+.frentes{display:grid;grid-template-columns:5fr 4fr 3.4fr;gap:clamp(1.25rem,2.6vw,2.5rem);align-items:start}
+.frente figure{position:relative;margin:0;border-radius:var(--raio);overflow:hidden;background:var(--nevoa)}
+.frente figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.frente:hover figure img{transform:scale(1.025)}
+.frente:nth-child(1) figure{aspect-ratio:4/5}
+.frente:nth-child(2){margin-top:clamp(3rem,7vw,7rem)}
+.frente:nth-child(2) figure{aspect-ratio:1/1}
+.frente:nth-child(3){margin-top:clamp(1.5rem,3vw,3rem)}
+.frente:nth-child(3) figure{aspect-ratio:3/4}
+.frente h3{font-size:clamp(1.5rem,1.2rem + .9vw,2rem);margin-top:1.25rem}
+.frente .tipo{display:block;font-size:var(--t-peq);color:var(--folha);margin-top:1.25rem;font-weight:500}
+.frente .tipo + h3{margin-top:.3rem}
+.frente p{margin-top:.6rem;max-width:36ch}
+.frente .link-seta{display:inline-block;margin-top:1rem}
+.extras{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(3.5rem,7vw,6rem);border-top:1px solid var(--filete)}
+.extra{display:flex;gap:1.25rem;align-items:center;padding:1.6rem 0}
+.extra + .extra{padding-left:clamp(1.5rem,3vw,3rem);border-left:1px solid var(--filete)}
+.extra:first-child{padding-right:clamp(1.5rem,3vw,3rem)}
+.extra h3{font-size:1.35rem}
+.extra p{font-size:.9688rem;color:var(--folha);margin-top:.25rem}
+.extra img{width:4.5rem;height:4.5rem;object-fit:cover;border-radius:50%;flex:none}
+.extra .marcador{width:4.5rem;height:4.5rem;border-radius:50%;flex:none;display:grid;place-items:center;border:1px solid var(--filete);color:var(--folha)}
+.extra .marcador svg{width:1.8rem;height:1.8rem}
+.extra a{margin-left:auto;flex:none}
 
-/* onde fica */
-.onde{background:var(--ameixa-elevada)}
-.onde .grade{display:grid;grid-template-columns:5fr 6fr;gap:var(--esp-5);align-items:start}
-.endereco{font-style:normal;font-size:var(--t-2);line-height:1.45;margin:0 0 var(--esp-3)}
-.onde p{margin:0 0 var(--esp-2)}
-.sub{margin:var(--esp-4) 0 var(--esp-2);font-size:var(--t-2);line-height:1.2;font-weight:500;font-variation-settings:"wdth" 85}
-.horario{margin:0;border-top:1px solid var(--malva-nevoa)}
-.horario div{display:flex;justify-content:space-between;gap:var(--esp-3);padding:.55rem 0;border-bottom:1px solid color-mix(in srgb, var(--malva-nevoa) 35%, transparent)}
-.horario dt{color:var(--pele-clara)}
-.horario dd{margin:0;font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 85}
-.horario div:last-child dd{color:var(--malva-nevoa)}
-.onde p.fonte-h{color:var(--malva-nevoa);font-size:var(--t-0);margin:var(--esp-1) 0 var(--esp-3)}
-.moldura{
-  border:1px dashed var(--malva-nevoa);border-radius:var(--raio-moldura);
-  margin:0;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;
-  padding:var(--esp-3);color:var(--malva-nevoa);font-size:var(--t-0);
+/* por onde começar */
+.escuro{background:var(--eucalipto);color:#E4ECE8}
+.escuro h2,.escuro h3{color:#F4F6F2}
+.comecar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2.5rem,6vw,6rem);align-items:start}
+.comecar h2{font-size:clamp(2.1rem,1.4rem + 2.4vw,3.3rem)}
+.comecar .intro{margin-top:1rem;max-width:40ch;color:var(--eucalipto-claro)}
+.escolhas{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:.5rem}
+.escolha{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;text-align:left;font:500 1.0625rem/1.35 var(--f-texto);color:#E4ECE8;background:transparent;border:1px solid rgba(228,236,232,.2);border-radius:var(--raio);padding:1rem 1.15rem;cursor:pointer;transition:background-color .2s, border-color .2s, color .2s}
+.escolha::after{content:"";width:.55rem;height:.55rem;border-radius:50%;border:1.5px solid rgba(228,236,232,.45);flex:none;transition:background-color .2s,border-color .2s, box-shadow .2s}
+.escolha:hover{background:rgba(255,255,255,.05);border-color:rgba(228,236,232,.4)}
+.escolha[aria-selected="true"]{background:rgba(243,180,150,.1);border-color:var(--luz);color:#fff}
+.escolha[aria-selected="true"]::after{background:var(--luz);border-color:var(--luz);box-shadow:0 0 0 4px rgba(243,180,150,.22)}
+.painel{display:grid;grid-template-columns:1fr;gap:1.5rem;position:sticky;top:2rem}
+.painel figure{position:relative;margin:0;aspect-ratio:16/10;border-radius:var(--raio);overflow:hidden;background:#24483F}
+.painel figure img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.painel > div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 2rem;align-items:end}
+.painel > div > *{grid-column:1}
+.painel > div .botao{grid-column:2;grid-row:1 / span 2;align-self:end;margin-top:0}
+.painel > div .dica{grid-column:1 / -1}
+.painel h3{font-size:clamp(1.65rem,1.3rem + 1vw,2.3rem)}
+.painel p{margin-top:.8rem;color:var(--eucalipto-claro)}
+.painel .botao{margin-top:1.5rem}
+.painel .dica{font-size:var(--t-peq);margin-top:.7rem;color:var(--eucalipto-claro)}
+.js .painel[hidden]{display:none}
+.js .painel{animation:troca .28s ease both}
+@keyframes troca{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.paineis{position:relative}
+.painel{scroll-margin-top:1rem}
+.no-js-titulo{display:none}
+
+/* confiança */
+.confianca{background:var(--nevoa)}
+.confianca .env{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(1.5rem,4vw,4rem);align-items:center;padding-block:clamp(3rem,6vw,4.5rem)}
+.nota{display:flex;align-items:center;gap:1rem}
+.nota b{font:300 clamp(2.6rem,2rem + 2vw,3.4rem)/1 var(--f-titulo);color:var(--eucalipto)}
+.estrelas{display:flex;gap:.15rem;color:var(--eucalipto)}
+.estrelas svg{width:1rem;height:1rem}
+.nota small{display:block;font-size:var(--t-peq);color:var(--folha);margin-top:.3rem}
+.confianca h2{font-size:clamp(1.5rem,1.2rem + 1vw,2rem)}
+.confianca p{margin-top:.4rem;color:var(--folha);max-width:52ch}
+
+/* visita */
+.visita-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,5rem);align-items:stretch}
+.visita-grade h2{font-size:clamp(2rem,1.4rem + 2.2vw,3.1rem)}
+.dado{display:grid;grid-template-columns:1.5rem 1fr;gap:.9rem;margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--filete)}
+.dado svg{width:1.4rem;height:1.4rem;color:var(--folha);margin-top:.15rem}
+.dado h3{font:600 .9375rem/1.4 var(--f-texto);color:var(--eucalipto);letter-spacing:0}
+.dado address{font-style:normal;margin-top:.2rem}
+.dias{list-style:none;padding:0;margin:.35rem 0 0;display:grid;gap:.2rem;max-width:22rem}
+.dia{display:flex;justify-content:space-between;gap:1rem;padding:.15rem .5rem;margin-inline:-.5rem;border-radius:4px;font-variant-numeric:tabular-nums}
+.dia.hoje{background:rgba(22,58,52,.07);font-weight:600}
+.dia.hoje span:first-child::after{content:" · hoje";font-weight:500;color:var(--folha)}
+.mapa{border-radius:var(--raio);overflow:hidden;min-height:22rem;background:var(--nevoa);border:1px solid var(--filete)}
+.mapa iframe{width:100%;height:100%;min-height:22rem;border:0;display:block;filter:saturate(.75)}
+
+/* cta final */
+.final{position:relative;border-radius:var(--raio);overflow:hidden;min-height:clamp(26rem,46vw,36rem);display:flex;align-items:center;color:#F4F6F2;background:var(--eucalipto)}
+.final picture,.final picture img{position:absolute;inset:0;width:100%;height:100%}
+.final picture img{object-fit:cover;object-position:30% 40%}
+.final::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,58,52,0) 30%,rgba(22,58,52,.78) 58%,rgba(22,58,52,.94) 100%);z-index:1}
+.final-texto{position:relative;z-index:2;margin-left:auto;width:min(30rem,100%);padding:clamp(2rem,5vw,4rem)}
+.final h2{color:#F7F8F5;font-size:clamp(2.1rem,1.5rem + 2.2vw,3.2rem)}
+.final p{margin-top:.9rem;color:#DCE7E2}
+.final .botao{margin-top:1.6rem}
+.final .rotulo{z-index:2;left:.75rem;right:auto}
+
+/* rodapé */
+footer{padding-block:3rem 3.5rem;font-size:var(--t-peq);color:var(--folha);line-height:1.65}
+footer .env{display:grid;grid-template-columns:auto 1fr;gap:1rem 3rem}
+footer .previa{color:var(--eucalipto);font-weight:600}
+footer p{max-width:80ch}
+footer p + p{margin-top:.5rem}
+
+/* revelação no scroll */
+.js .revela{opacity:0;transform:translateY(14px);transition:opacity .45s ease, transform .45s ease}
+.js .revela.visto{opacity:1;transform:none}
+
+/* barra fixa (celular) */
+.barra{display:none}
+
+@media (max-width:1080px){
+  .nav a:not(.botao){display:none}
+  .heroi-texto{grid-template-columns:1fr;gap:1.25rem}
+  .heroi h1{max-width:17ch}
+  .heroi-lado p{max-width:52ch}
+  .frentes{grid-template-columns:1fr 1fr}
+  .frente:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center;margin-top:1rem}
+  .frente:nth-child(3) figure{aspect-ratio:4/3}
+  .comecar{grid-template-columns:1fr}
+  .painel{position:static}
 }
-.moldura svg{width:5rem;height:auto}
-.moldura svg path,.moldura svg line{stroke:var(--malva-nevoa)}
-
-/* fechamento */
-.fecho .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--esp-3)}
-.fecho h2{margin:0;max-width:18ch}
-
-/* rodapé de prévia */
-footer{border-top:1px solid var(--ameixa-elevada);padding:var(--esp-4) 0 var(--esp-5);color:var(--malva-nevoa);font-size:var(--t-0);line-height:1.55}
-footer p{margin:0 0 .6rem;max-width:68ch}
-footer a{color:var(--malva-nevoa)}
-
-/* responsivo */
 @media (max-width:860px){
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero-painel{order:-1;height:34vh;min-height:13rem}
-  .hero-texto{padding:var(--esp-4) var(--esp-3) var(--esp-5)}
-  .onde .grade{grid-template-columns:1fr;gap:var(--esp-4)}
-  .moldura{aspect-ratio:16/9;max-width:32rem}
-  section{padding:var(--esp-5) 0}
+  .heroi-texto{grid-template-columns:1fr;gap:1.25rem}
+  .heroi h1{max-width:17ch}
+  .cabeca{grid-template-columns:1fr;gap:1rem}
+  .extras{grid-template-columns:1fr}
+  .extra + .extra{padding-left:0;border-left:0;border-top:1px solid var(--filete)}
+  .extra:first-child{padding-right:0}
+  .confianca .env{grid-template-columns:1fr;gap:1.25rem}
+  .visita-grade{grid-template-columns:1fr}
+  .final::before{background:linear-gradient(180deg,rgba(22,58,52,0) 25%,rgba(22,58,52,.85) 62%,rgba(22,58,52,.96) 100%)}
+  .final{align-items:flex-end;min-height:34rem}
+  .final picture img{object-position:30% 20%}
+  .final-texto{margin-left:0}
+  .final .rotulo{top:.75rem;bottom:auto}
+  footer .env{grid-template-columns:1fr}
 }
-@media (max-width:560px){
-  .lista li{grid-template-columns:1fr;gap:.3rem}
-  .topo a.fone{display:none}
-  .descritor{font-size:var(--t-2)}
-  .botao{width:100%;justify-content:center}
+@media (max-width:620px){
+  body{font-size:1rem}
+  .topo{padding-block:.85rem}
+  .marca svg{width:1.6rem;height:1.6rem}
+  .marca b{font-size:1.15rem}
+  .marca small{font-size:.62rem;letter-spacing:.04em}
+  .nav .botao{min-height:2.4rem;padding:.45rem .9rem;font-size:.875rem}
+  .nav .botao .txt-longo{display:none}
+  .onde{font-size:.875rem;margin-bottom:.8rem}
+  .heroi h1{font-size:clamp(2.2rem,8.6vw,2.6rem);line-height:1.04}
+  .heroi-lado p{font-size:.9688rem}
+  .acoes{margin-top:1.1rem;gap:.6rem}
+  .acoes .botao{flex:1 1 auto;min-height:3rem;padding:.75rem .85rem;font-size:.9375rem;gap:.45rem}
+  .faixa{height:auto;aspect-ratio:4/3;margin-top:1.4rem}
+  .faixa img{object-position:42% 50%}
+  .secao{padding-block:4.25rem}
+  .frentes{grid-template-columns:1fr;gap:2.75rem}
+  .frente:nth-child(n){margin-top:0}
+  .frente:nth-child(1) figure,.frente:nth-child(2) figure{aspect-ratio:4/3}
+  .frente:nth-child(3){display:block}
+  .frente:nth-child(3) figure{aspect-ratio:4/3}
+  .extra{display:grid;grid-template-columns:3.5rem 1fr;gap:.35rem 1rem;align-items:start}
+  .extra img,.extra .marcador{width:3.5rem;height:3.5rem;grid-row:span 2}
+  .extra a{margin-left:0;justify-self:start;grid-column:2}
+  .painel > div{display:block}
+  .painel > div .botao{margin-top:1.4rem}
+  .barra{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:.65rem 1rem calc(.65rem + env(safe-area-inset-bottom));background:rgba(242,243,239,.96);border-top:1px solid var(--filete);transform:translateY(110%);transition:transform .3s ease}
+  .barra.ativa{transform:none}
+  .barra .botao{display:flex;width:100%}
+  footer{padding-bottom:6.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .revela{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="topo">
-  <div class="wrap">
-    <span class="marca">Clínica Lilian Vilarino</span>
-    <a class="fone" href="https://wa.me/5531995036040?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." aria-label="WhatsApp (31) 99503-6040">(31) 99503-6040</a>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wpp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7z"/></symbol>
+    <symbol id="i-local" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-curso" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M6.5 11v4.6c1.6 1.5 3.4 2.2 5.5 2.2s3.9-.7 5.5-2.2V11M21.5 9v5"/></symbol>
+    <symbol id="marca" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M16 4.5v23" stroke="#F3B496" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="env topo">
+  <a class="marca" href="#topo" aria-label="Clínica Lilian Vilarino, início">
+    <svg aria-hidden="true"><use href="#marca"/></svg>
+    <span><b>Lilian Vilarino</b><small>estética avançada e integrativa</small></span>
+  </a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#tratamentos">Tratamentos</a>
+    <a href="#comecar">Por onde começar</a>
+    <a href="#avaliacoes">Avaliações</a>
+    <a href="#visita">Visita</a>
+    <a class="botao" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>WhatsApp<span class="txt-longo">&nbsp;(31) 99503-6040</span></a>
+  </nav>
 </header>
 
 <main id="conteudo">
-<div class="hero">
-  <div class="hero-texto">
-    <h1 class="nome"><span>Lilian</span><span>Vilarino</span></h1>
-    <p class="descritor">Estética avançada e integrativa</p>
-    <p class="local-curto">Rua Cacuera, 881, sala 302, no Jaraguá (BH)</p>
-    <p><a class="botao" href="https://wa.me/5531995036040?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio.">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-      Chamar no WhatsApp</a></p>
-  </div>
-  <div class="hero-painel" aria-hidden="true">
-    <svg class="campo" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
-      <defs><pattern id="poros-frios" width="20" height="20" patternUnits="userSpaceOnUse">
-        <circle cx="10" cy="10" r="1.6" fill="#7A4E36" fill-opacity=".7"/>
-        <circle cx="0" cy="0" r=".9" fill="#7A4E36" fill-opacity=".5"/>
-      </pattern></defs>
-      <rect width="400" height="600" fill="url(#poros-frios)"/>
-    </svg>
-    <svg class="campo aceso-g" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
-      <defs><pattern id="poros-acesos" width="20" height="20" patternUnits="userSpaceOnUse">
-        <circle cx="10" cy="10" r="2.1" fill="#F0B47C"/>
-        <circle cx="0" cy="0" r="1.1" fill="#F0B47C" fill-opacity=".6"/>
-      </pattern></defs>
-      <rect width="400" height="600" fill="url(#poros-acesos)"/>
-    </svg>
-    <span class="linha-luz"></span>
-  </div>
-</div>
-
-<div class="prova">
-  <div class="wrap">
-    <span class="nota">5,0</span>
-    <span class="texto">de nota no Google, em 107 avaliações</span>
-    <span class="fonte">Dado público do Google em 10/12/2026.
-      <a href="https://www.google.com/maps?cid=17224155534486259597">Ver a ficha no Google Maps</a></span>
-  </div>
-</div>
-
-<section id="servicos" aria-labelledby="t-servicos">
-  <div class="wrap">
-    <h2 id="t-servicos">O que a clínica faz</h2>
-    <p class="intro medida">Estética e autocuidado do corpo, como a clínica se descreve na ficha do Google. As áreas abaixo são as categorias dessa ficha; tratamentos, protocolos e valores entram aqui do jeito que a Lilian preferir.</p>
-    <ul class="lista">
-      <li><span class="serv">Depilação a laser</span><span class="det"><span class="confirmar">[CONFIRMAR] áreas do corpo e valores</span></span></li>
-      <li><span class="serv">Esteticista</span><span class="det"><span class="confirmar">[CONFIRMAR] tratamentos e valores</span></span></li>
-      <li><span class="serv">Spa facial</span><span class="det"><span class="confirmar">[CONFIRMAR] protocolos, duração e valores</span></span></li>
-      <li><span class="serv">Emagrecimento</span><span class="det"><span class="confirmar">[CONFIRMAR] acompanhamento e valores</span></span></li>
-      <li><span class="serv">Curso de modelagem corporal</span><span class="det"><span class="confirmar">[CONFIRMAR] datas, carga horária e valor</span></span></li>
-      <li><span class="serv">Loja de cosméticos</span><span class="det"><span class="confirmar">[CONFIRMAR] linhas, marcas e preços</span></span></li>
-    </ul>
-  </div>
-</section>
-
-<section id="local" class="onde" aria-labelledby="t-local">
-  <div class="wrap grade">
-    <div>
-      <h2 id="t-local">Onde fica</h2>
-      <address class="endereco">Rua Cacuera, 881, sala 302<br>Jaraguá, Belo Horizonte, MG<br>CEP 31270-350</address>
-      <p><a href="https://www.google.com/maps?cid=17224155534486259597">Abrir no Google Maps</a></p>
-      <h3 class="sub">Horário de funcionamento</h3>
-      <dl class="horario">
-        <div><dt>Segunda</dt><dd>9h às 17h</dd></div>
-        <div><dt>Terça a sexta</dt><dd>8h às 19h</dd></div>
-        <div><dt>Sábado</dt><dd>8h às 12h</dd></div>
-        <div><dt>Domingo</dt><dd>Fechado</dd></div>
-      </dl>
-      <p class="fonte-h">Horário publicado na ficha do Google, conferido em 10/12/2026.</p>
-      <p>Atendimento com hora marcada: <span class="confirmar">[CONFIRMAR]</span></p>
+  <section class="heroi env" id="topo" aria-labelledby="titulo">
+    <div class="heroi-texto">
+      <div>
+        <p class="onde">Clínica de estética no Jaraguá, Belo Horizonte</p>
+        <h1 id="titulo">Pele lisa, rosto descansado, corpo em <em>equilíbrio</em>.</h1>
+      </div>
+      <div class="heroi-lado">
+        <p>Depilação a laser, spa facial, emagrecimento e modelagem corporal em uma clínica só. Conte o que você quer tratar e receba a indicação de por onde começar.</p>
+        <div class="acoes" id="cta-heroi">
+          <a class="botao" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
+          <a class="botao contorno" href="#tratamentos">Ver tratamentos</a>
+        </div>
+      </div>
     </div>
-    <figure class="moldura" aria-label="Espaço reservado para a foto da recepção">
-      <svg viewBox="0 0 80 40" aria-hidden="true" fill="none" stroke-width="1.5"><path d="M2 38 L28 12 L44 28 L56 18 L78 38"/><line x1="2" y1="38" x2="78" y2="38"/></svg>
-      <figcaption>[foto ilustrativa — trocar pela do cliente: recepção ou sala de atendimento]</figcaption>
+    <figure class="faixa" style="margin-inline:0">
+      <img src="images/toque-facial-1400.webp" srcset="images/toque-facial-800.webp 800w, images/toque-facial-1400.webp 1400w, images/toque-facial-2200.webp 2200w" sizes="(min-width:1400px) 1320px, 94vw" width="2200" height="1468" alt="Mãos de esteticista tocando a testa de uma cliente deitada, de olhos fechados" fetchpriority="high">
+      <span class="linha" aria-hidden="true"></span>
+      <figcaption class="rotulo">imagem ilustrativa</figcaption>
     </figure>
-  </div>
-</section>
+  </section>
 
-<section class="fecho" aria-labelledby="t-fecho">
-  <div class="wrap">
-    <h2 id="t-fecho">Agende seu horário pelo WhatsApp.</h2>
-    <a class="botao" href="https://wa.me/5531995036040?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio.">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-      Chamar no WhatsApp</a>
-  </div>
-</section>
+  <section class="secao env" id="tratamentos" aria-labelledby="t-trat">
+    <div class="cabeca revela">
+      <h2 id="t-trat">Do laser ao toque</h2>
+      <p>Tecnologia para resolver o que incomoda e cuidado para você sair mais leve do que entrou. Três frentes de tratamento:</p>
+    </div>
+    <div class="frentes">
+      <article class="frente revela">
+        <figure>
+          <img src="images/pele-ombro-700.webp" srcset="images/pele-ombro-700.webp 700w, images/pele-ombro-1100.webp 1100w" sizes="(min-width:1081px) 38vw, (min-width:621px) 46vw, 92vw" width="1100" height="1468" alt="Mulher de pele lisa com a mão sobre o ombro" loading="lazy">
+          <figcaption class="rotulo">imagem ilustrativa</figcaption>
+        </figure>
+        <span class="tipo">Pele</span>
+        <h3>Depilação a laser</h3>
+        <p>Para trocar a lâmina e a cera por sessões programadas. Diga as áreas que quer tratar e combine o plano direto com a clínica.</p>
+        <a class="link-seta" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20depila%C3%A7%C3%A3o%20a%20laser." rel="noopener">Perguntar sobre o laser</a>
+      </article>
+      <article class="frente revela">
+        <figure>
+          <img src="images/mascara-facial-700.webp" srcset="images/mascara-facial-700.webp 700w, images/mascara-facial-1100.webp 1100w" sizes="(min-width:1081px) 30vw, (min-width:621px) 46vw, 92vw" width="1100" height="734" alt="Cliente deitada com máscara facial em sala de spa com velas" loading="lazy">
+          <figcaption class="rotulo">imagem ilustrativa</figcaption>
+        </figure>
+        <span class="tipo">Rosto</span>
+        <h3>Spa facial e estética</h3>
+        <p>Cuidados faciais feitos por esteticista, no ritmo de um spa: um tempo deitada, sem pressa, só para a sua pele.</p>
+        <a class="link-seta" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20cuidar%20da%20pele%20do%20rosto." rel="noopener">Perguntar sobre o rosto</a>
+      </article>
+      <article class="frente revela">
+        <figure>
+          <img src="images/escova-corpo-600.webp" srcset="images/escova-corpo-600.webp 600w, images/escova-corpo-900.webp 900w" sizes="(min-width:1081px) 26vw, (min-width:621px) 46vw, 92vw" width="900" height="1079" alt="Mão passando uma escova de cerdas naturais na perna" loading="lazy">
+          <figcaption class="rotulo">imagem ilustrativa</figcaption>
+        </figure>
+        <div>
+          <span class="tipo">Corpo</span>
+          <h3>Emagrecimento e modelagem</h3>
+          <p>Tratamentos para quem quer trabalhar medidas e contorno. Conte seu objetivo e veja o que faz sentido para você.</p>
+          <a class="link-seta" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20emagrecimento%20e%20modelagem%20corporal." rel="noopener">Perguntar sobre o corpo</a>
+        </div>
+      </article>
+    </div>
+    <div class="extras revela">
+      <div class="extra">
+        <span class="marcador" aria-hidden="true"><svg><use href="#i-curso"/></svg></span>
+        <div>
+          <h3>Curso de modelagem corporal</h3>
+          <p>Para profissionais de estética que querem aprender a técnica.</p>
+        </div>
+        <a class="link-seta" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20curso%20de%20modelagem%20corporal." rel="noopener">Ver turmas</a>
+      </div>
+      <div class="extra">
+        <img src="images/oleo-conta-gotas-500.webp" width="500" height="599" alt="" loading="lazy">
+        <div>
+          <h3>Cosméticos na clínica</h3>
+          <p>Produtos à venda para continuar o cuidado em casa.</p>
+        </div>
+        <a class="link-seta" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20os%20cosm%C3%A9ticos." rel="noopener">Perguntar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao escuro" id="comecar" aria-labelledby="t-comecar">
+    <div class="env comecar">
+      <div>
+        <h2 id="t-comecar">Por onde começar?</h2>
+        <p class="intro">Você não precisa saber o nome do procedimento. Escolha o que quer resolver e a mensagem para a clínica já vai pronta.</p>
+        <ul class="escolhas" role="tablist" aria-label="O que você quer resolver">
+          <li role="presentation"><button class="escolha" role="tab" id="tab-laser" aria-controls="p-laser" aria-selected="true">Cansei de lâmina e cera</button></li>
+          <li role="presentation"><button class="escolha" role="tab" id="tab-pele" aria-controls="p-pele" aria-selected="false" tabindex="-1">Minha pele está sem viço</button></li>
+          <li role="presentation"><button class="escolha" role="tab" id="tab-corpo" aria-controls="p-corpo" aria-selected="false" tabindex="-1">Quero cuidar das medidas</button></li>
+          <li role="presentation"><button class="escolha" role="tab" id="tab-pausa" aria-controls="p-pausa" aria-selected="false" tabindex="-1">Só preciso de uma pausa</button></li>
+          <li role="presentation"><button class="escolha" role="tab" id="tab-curso" aria-controls="p-curso" aria-selected="false" tabindex="-1">Sou profissional e quero aprender</button></li>
+        </ul>
+      </div>
+      <div class="paineis">
+        <div class="painel" role="tabpanel" id="p-laser" aria-labelledby="tab-laser">
+          <figure><img src="images/mao-rosto-700.webp" srcset="images/mao-rosto-700.webp 700w, images/mao-rosto-1200.webp 1200w" sizes="(min-width:1081px) 46vw, 92vw" width="1200" height="750" alt="" loading="lazy" style="object-position:50% 50%"><figcaption class="rotulo">imagem ilustrativa</figcaption></figure>
+          <div>
+            <h3>Depilação a laser</h3>
+            <p>Diga quais áreas quer tratar. Número de sessões, intervalo e valores você combina direto com a clínica, pelo WhatsApp.</p>
+            <a class="botao luz" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20depila%C3%A7%C3%A3o%20a%20laser." rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
+            <p class="dica">Mensagem pronta: “quero saber sobre depilação a laser”.</p>
+          </div>
+        </div>
+        <div class="painel" role="tabpanel" id="p-pele" aria-labelledby="tab-pele" hidden>
+          <figure><img src="images/sombra-folha-600.webp" srcset="images/sombra-folha-600.webp 600w, images/sombra-folha-1000.webp 1000w" sizes="(min-width:1081px) 46vw, 92vw" width="1000" height="1111" alt="" loading="lazy" style="object-position:50% 30%"><figcaption class="rotulo">imagem ilustrativa</figcaption></figure>
+          <div>
+            <h3>Spa facial e estética</h3>
+            <p>Conte como sua pele anda: oleosa, ressecada, com manchas ou só cansada. A partir disso a esteticista indica o cuidado.</p>
+            <a class="botao luz" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20cuidar%20da%20pele%20do%20rosto." rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
+            <p class="dica">Mensagem pronta: “quero cuidar da pele do rosto”.</p>
+          </div>
+        </div>
+        <div class="painel" role="tabpanel" id="p-corpo" aria-labelledby="tab-corpo" hidden>
+          <figure><img src="images/escova-corpo-600.webp" srcset="images/escova-corpo-600.webp 600w, images/escova-corpo-900.webp 900w" sizes="(min-width:1081px) 46vw, 92vw" width="900" height="1079" alt="" loading="lazy" style="object-position:50% 45%"><figcaption class="rotulo">imagem ilustrativa</figcaption></figure>
+          <div>
+            <h3>Emagrecimento e modelagem</h3>
+            <p>Medidas, contorno, inchaço: diga o que você quer mudar e pergunte quais tratamentos corporais combinam com o seu objetivo.</p>
+            <a class="botao luz" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20emagrecimento%20e%20modelagem%20corporal." rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
+            <p class="dica">Mensagem pronta: “quero saber sobre emagrecimento e modelagem corporal”.</p>
+          </div>
+        </div>
+        <div class="painel" role="tabpanel" id="p-pausa" aria-labelledby="tab-pausa" hidden>
+          <figure><img src="images/mascara-facial-700.webp" srcset="images/mascara-facial-700.webp 700w, images/mascara-facial-1100.webp 1100w" sizes="(min-width:1081px) 46vw, 92vw" width="1100" height="734" alt="" loading="lazy" style="object-position:62% 50%"><figcaption class="rotulo">imagem ilustrativa</figcaption></figure>
+          <div>
+            <h3>Um tempo só seu</h3>
+            <p>Se a ideia é desacelerar, o spa facial é um bom começo. Peça um horário e reserve esse momento na agenda.</p>
+            <a class="botao luz" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20spa%20facial." rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
+            <p class="dica">Mensagem pronta: “quero marcar um spa facial”.</p>
+          </div>
+        </div>
+        <div class="painel" role="tabpanel" id="p-curso" aria-labelledby="tab-curso" hidden>
+          <figure><img src="images/oleo-conta-gotas-800.webp" width="800" height="959" alt="" loading="lazy" style="object-position:50% 62%"><figcaption class="rotulo">imagem ilustrativa</figcaption></figure>
+          <div>
+            <h3>Curso de modelagem corporal</h3>
+            <p>Para quem já atua em estética e quer somar a técnica ao atendimento. Pergunte sobre próximas turmas, carga horária e valores.</p>
+            <a class="botao luz" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20curso%20de%20modelagem%20corporal." rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
+            <p class="dica">Mensagem pronta: “quero saber sobre o curso de modelagem corporal”.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="confianca" id="avaliacoes" aria-labelledby="t-aval">
+    <div class="env revela">
+      <div class="nota">
+        <b>5,0</b>
+        <div>
+          <span class="estrelas" aria-hidden="true"><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg></span>
+          <small>107 avaliações no Google</small>
+        </div>
+      </div>
+      <div>
+        <h2 id="t-aval">Nota máxima de quem já passou por aqui</h2>
+        <p>Nota e total de avaliações públicas da clínica no Google, consultados em 10/12/2026.</p>
+      </div>
+      <a class="link-seta" href="https://www.google.com/maps?cid=17224155534486259597" rel="noopener" target="_blank">Ler as avaliações no Google</a>
+    </div>
+  </section>
+
+  <section class="secao env" id="visita" aria-labelledby="t-visita">
+    <div class="visita-grade">
+      <div class="revela">
+        <h2 id="t-visita">Visite a clínica no Jaraguá</h2>
+        <div class="dado">
+          <svg aria-hidden="true"><use href="#i-local"/></svg>
+          <div>
+            <h3>Endereço</h3>
+            <address>R. Cacuera, 881, sala 302<br>Jaraguá, Belo Horizonte (MG)<br>CEP 31270-350</address>
+            <p style="margin-top:.6rem"><a class="link-seta" href="https://www.google.com/maps?cid=17224155534486259597" rel="noopener" target="_blank">Abrir no Google Maps</a></p>
+          </div>
+        </div>
+        <div class="dado">
+          <svg aria-hidden="true"><use href="#i-relogio"/></svg>
+          <div>
+            <h3>Horário</h3>
+            <ul class="dias">
+              <li class="dia" data-dia="1"><span>Segunda</span><span>9h às 17h</span></li>
+              <li class="dia" data-dia="2"><span>Terça</span><span>8h às 19h</span></li>
+              <li class="dia" data-dia="3"><span>Quarta</span><span>8h às 19h</span></li>
+              <li class="dia" data-dia="4"><span>Quinta</span><span>8h às 19h</span></li>
+              <li class="dia" data-dia="5"><span>Sexta</span><span>8h às 19h</span></li>
+              <li class="dia" data-dia="6"><span>Sábado</span><span>8h às 12h</span></li>
+              <li class="dia" data-dia="0"><span>Domingo</span><span>fechado</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="mapa revela">
+        <iframe title="Mapa: R. Cacuera, 881, Jaraguá, Belo Horizonte" src="https://www.google.com/maps?q=R.%20Cacuera%2C%20881%20-%20Jaragu%C3%A1%2C%20Belo%20Horizonte%20-%20MG%2C%2031270-350&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="env" aria-labelledby="t-final" style="padding-bottom:clamp(3rem,6vw,5rem)">
+    <div class="final">
+      <picture>
+        <source media="(max-width:860px)" srcset="images/perfil-luz-800.webp 800w, images/perfil-luz-1400.webp 1400w" sizes="94vw">
+        <img src="images/perfil-luz-1400.webp" srcset="images/perfil-luz-1400.webp 1400w, images/perfil-luz-2000.webp 2000w" sizes="(min-width:1400px) 1320px, 94vw" width="2000" height="1333" alt="Perfil de uma mulher sorrindo, olhando para a luz, com folhas ao fundo" loading="lazy">
+      </picture>
+      <span class="rotulo">imagem ilustrativa</span>
+      <div class="final-texto">
+        <h2 id="t-final">O primeiro passo é uma mensagem.</h2>
+        <p>Diga o que você quer tratar e o melhor dia para você. A clínica responde pelo WhatsApp.</p>
+        <a class="botao luz" id="cta-final" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p>Prévia criada pela LB Code a partir de dados públicos (ficha do Google Maps, consultada em 10/12/2026). Não é o site oficial da clínica. Horário e categorias de serviço vêm da ficha do Google (conferida em 10/12/2026). Fotos, detalhes dos tratamentos e valores são marcadores para a clínica preencher.</p>
-    <p><a href="#remover">Pedir para remover esta prévia</a>&emsp;<a href="#privacidade">Privacidade</a></p>
+  <div class="env">
+    <a class="marca" href="#topo" aria-label="Clínica Lilian Vilarino, voltar ao início">
+      <svg aria-hidden="true"><use href="#marca"/></svg>
+      <span><b>Lilian Vilarino</b><small>estética avançada e integrativa</small></span>
+    </a>
+    <div>
+      <p class="previa">Prévia criada pela LB Code a partir de dados públicos. Ainda não é o site oficial.</p>
+      <p>Dados da ficha pública da clínica no Google (consulta em 10/12/2026): nome, serviços, endereço, horário, WhatsApp (31) 99503-6040, nota e total de avaliações.</p>
+      <p>Imagens ilustrativas de banco livre (licença Burst, uso comercial livre), não são da clínica nem de clientes: toque facial, máscara facial e perfil (Shopify Photos e Matthew Henry); ombro, mão no rosto, escova corporal e conta-gotas (Samantha Hurley); sombra de folha (Farah). Fonte: burst.shopify.com.</p>
+    </div>
   </div>
 </footer>
+
+<div class="barra" id="barra" aria-hidden="true">
+  <a class="botao" href="https://wa.me/5531995036040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." rel="noopener" tabindex="-1"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  // abas "Por onde começar?"
+  var tabs=[].slice.call(document.querySelectorAll('.escolha'));
+  function ativa(t,foco){
+    tabs.forEach(function(x){
+      var on=x===t;
+      x.setAttribute('aria-selected',on?'true':'false');
+      x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(foco) t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){
+      ativa(t);
+      // no celular o painel fica abaixo da lista: traz o painel para a vista
+      var pn=document.getElementById(t.getAttribute('aria-controls')),r=pn.getBoundingClientRect();
+      if(window.innerWidth<=1080&&(r.top>window.innerHeight*.55||r.top<0)){
+        pn.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+      }
+    });
+    t.addEventListener('keydown',function(e){
+      var k=e.key, n=null;
+      if(k==='ArrowDown'||k==='ArrowRight') n=tabs[(i+1)%tabs.length];
+      if(k==='ArrowUp'||k==='ArrowLeft') n=tabs[(i-1+tabs.length)%tabs.length];
+      if(k==='Home') n=tabs[0]; if(k==='End') n=tabs[tabs.length-1];
+      if(n){e.preventDefault();ativa(n,true)}
+    });
+  });
+  // dia de hoje no horário (fuso de BH)
+  try{
+    var nomes={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+    var d=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'America/Sao_Paulo'}).format(new Date());
+    var el=document.querySelector('.dia[data-dia="'+nomes[d]+'"]');
+    if(el) el.classList.add('hoje');
+  }catch(e){}
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.revela').forEach(function(e){e.classList.add('visto')});return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}});
+  },{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.revela').forEach(function(e){io.observe(e)});
+  // barra fixa (celular): só quando os botões principais não estão visíveis
+  var barra=document.getElementById('barra'),vis={};
+  var io2=new IntersectionObserver(function(es){
+    es.forEach(function(e){vis[e.target.id]=e.isIntersecting});
+    var on=!vis['cta-heroi']&&!vis['cta-final'];
+    barra.classList.toggle('ativa',on);
+    barra.setAttribute('aria-hidden',on?'false':'true');
+    barra.querySelector('a').tabIndex=on?0:-1;
+  });
+  ['cta-heroi','cta-final'].forEach(function(id){io2.observe(document.getElementById(id))});
+})();
+</script>
 </body>
 </html>
