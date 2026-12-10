@@ -3,206 +3,526 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Espaço Flávia Costa · salão de sobrancelhas na Savassi, Belo Horizonte</title>
-<meta name="description" content="Espaço Flávia Costa: salão de sobrancelhas no Shopping 5ª Avenida, loja 21C, 3º piso, Savassi, Belo Horizonte.">
+<meta name="robots" content="noindex, nofollow">
+<title>Espaço Flávia Costa — design de sobrancelhas e micropigmentação na Savassi, BH</title>
+<meta name="description" content="Design de sobrancelhas e micropigmentação no Shopping 5ª Avenida, 3º piso, Loja 21C, Savassi, Belo Horizonte. Atendimento com hora marcada, para mulheres e homens.">
+<meta name="theme-color" content="#F8F3EF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%228%22 fill=%22%23F8F3EF%22/%3E%3Cpath d=%22M5 27C13 19 22 14 30 14c3 0 5 2 7 5-3-2-5-2-7-2-8 0-16 6-24 12z%22 fill=%22%238A4F5F%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" imagesrcset="images/olhar-close-testa-800.webp 800w, images/olhar-close-testa-1200.webp 1200w" imagesizes="40vw" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="images/olhar-close-topo-800.webp 800w, images/olhar-close-topo-1200.webp 1200w" imagesizes="90vw" media="(min-width:641px) and (max-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="images/olhar-close-700.webp 700w, images/olhar-close-1200.webp 1200w" imagesizes="100vw" media="(max-width:640px)" fetchpriority="high">
 <style>
 :root{
-  /* cores (tokens.json) */
-  --linha-mapeamento:#C8104F;
-  --henna-escura:#2B1A12;
-  --lapis-castanho:#6E5547;
-  --fio-claro:#E9DCD6;
-  --papel:#FFFFFF;
-  /* tipo */
-  --display:"Bodoni Moda",Didot,"Times New Roman",serif;
-  --texto:"Hanken Grotesk","Helvetica Neue",sans-serif;
-  --t-margem:.8125rem;   /* 13 */
-  --t-base:1.0625rem;    /* 17 */
-  --t-lead:1.42rem;      /* 22.7 */
-  --t-h2:1.875rem;       /* 30 */
-  --t-frase:2.5rem;      /* 40 */
-  /* espaço */
-  --coluna:36rem;
-  --margem:clamp(1.25rem,34vw,32rem);
-  --respiro:clamp(3rem,8vw,6.5rem);
-  --raio-botao:2px;
+  --osso:#F8F3EF;
+  --nude:#EEDFD4;
+  --cacau:#3B2520;
+  --cacau-suave:#6E4C43;
+  --malva:#8A4F5F;
+  --malva-claro:#E9C9CF;
+  --filete:#D9C6BA;
+  --f-titulo:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
+  --f-texto:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --margem:clamp(1.25rem,5vw,4.5rem);
+  --max:78rem;
+  --t-peq:.875rem;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--henna-escura);font-family:var(--texto);font-size:var(--t-base);line-height:1.6;-webkit-font-smoothing:antialiased}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--osso);color:var(--cacau);font-family:var(--f-texto);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--linha-mapeamento);outline-offset:3px}
+p{margin:0}
+h1,h2,h3{font-family:var(--f-titulo);font-weight:400;margin:0;line-height:1.08;letter-spacing:-.01em;font-optical-sizing:auto;text-wrap:balance}
+h1,h2{font-variation-settings:"opsz" 30}
+:focus-visible{outline:2px solid var(--malva);outline-offset:4px;border-radius:2px}
+.escuro :focus-visible{outline-color:var(--malva-claro)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.env{max-width:var(--max);margin:0 auto;padding-left:var(--margem);padding-right:var(--margem)}
+.confirmar{font-weight:600;color:var(--malva);white-space:nowrap}
 
-.faixa-previa{border-bottom:1px solid var(--fio-claro);color:var(--lapis-castanho);font-size:var(--t-margem);padding:.6rem 1.25rem}
-.faixa-previa p{margin:0;max-width:calc(var(--coluna) + var(--margem));padding-left:0}
+/* botões */
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font:600 1rem/1 var(--f-texto);text-decoration:none;padding:1rem 1.5rem;border-radius:999px;border:1px solid var(--cacau);background:var(--cacau);color:var(--osso);transition:background-color .2s,color .2s,border-color .2s}
+.botao svg{width:1.15em;height:1.15em;flex:none}
+.botao:hover{background:var(--malva);border-color:var(--malva)}
+.botao.linha{background:transparent;color:var(--cacau)}
+.botao.linha:hover{background:var(--cacau);color:var(--osso)}
 
-/* grade editorial: margem larga + coluna estreita */
-.bloco{display:grid;grid-template-columns:var(--margem) minmax(0,var(--coluna));column-gap:clamp(1.25rem,3vw,3rem);padding:0 1.25rem;margin-top:var(--respiro)}
-.bloco > .nota-margem{grid-column:1;justify-self:end;text-align:right;max-width:13rem;margin:.55rem 0 0;font-size:var(--t-margem);line-height:1.45;color:var(--lapis-castanho)}
-.bloco > .corpo{grid-column:2}
+/* cabeçalho */
+.topo{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-top:1.1rem;padding-bottom:1.1rem}
+.marca{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--f-titulo);font-size:1.25rem;letter-spacing:.01em;white-space:nowrap}
+.marca svg{width:30px;height:auto;color:var(--malva)}
+.menu{display:flex;align-items:center;gap:1.75rem;font-size:.9375rem}
+.menu a{text-decoration:none;color:var(--cacau-suave);padding:.25rem 0;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.menu a:hover{color:var(--cacau);border-color:var(--malva)}
+.menu .botao{color:var(--osso);padding:.75rem 1.1rem;font-size:.9375rem;border-bottom:1px solid var(--cacau)}
+.menu .botao:hover{color:var(--osso)}
 
-/* hero */
-.hero{margin-top:clamp(2rem,6vw,5rem)}
-/* correção 10/12/2026: o "E" de "Espaço" era cortado no celular (o Chrome recorta o texto em textPath na borda
-   esquerda da viewBox). viewBox estendida 60 unidades à esquerda (abaixo); o SVG é alargado e deslocado na mesma
-   proporção (780/720), então escala e posição do desenho não mudam em nenhuma largura. */
-.arco{display:block;width:calc(100% * 780 / 720);margin-left:calc(-100% * 60 / 720);margin-right:calc(-100% * 60 / 720);height:auto;overflow:visible}
-.arco .nome{font-family:var(--display);font-style:italic;font-weight:500;font-size:78px;fill:var(--linha-mapeamento);font-variation-settings:"opsz" 72}
-.arco .guia{stroke:var(--fio-claro);stroke-width:1}
-.arco .rotulo{font-family:var(--texto);font-size:15px;fill:var(--lapis-castanho)}
-.lead{font-size:var(--t-lead);line-height:1.4;margin:1.4rem 0 1.8rem;max-width:30rem}
-.lead strong{font-weight:600}
+/* herói */
+.heroi{padding-bottom:clamp(3.5rem,7vw,6rem)}
+.moldura{position:relative;background:var(--nude);padding:clamp(.75rem,1.4vw,1.25rem)}
+.moldura-in{position:relative;border:1px solid var(--filete);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);align-items:stretch;min-height:min(46rem,calc(100svh - 7.5rem))}
+.heroi-txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(2rem,5vw,4.5rem) clamp(1.5rem,4.5vw,4.5rem)}
+.traco{width:clamp(8rem,13vw,11rem);height:auto;color:var(--malva);margin-bottom:clamp(1rem,1.8vw,1.5rem)}
+.heroi h1{font-size:clamp(2.5rem,3.9vw,3.6rem);font-weight:400;line-height:1.04;letter-spacing:-.02em;max-width:15ch}
+.heroi .lead{margin-top:1.4rem;font-size:clamp(1.0625rem,1.3vw,1.1875rem);line-height:1.55;max-width:36ch;color:var(--cacau)}
+.acoes{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.fatos{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin:2.25rem 0 0;padding:1.1rem 0 0;border-top:1px solid var(--filete);font-size:var(--t-peq);color:var(--cacau-suave);list-style:none}
+.fatos li{display:flex;align-items:center;gap:.5rem}
+.fatos svg{width:1rem;height:1rem;color:var(--malva)}
+.heroi-foto{position:relative;margin:0;overflow:hidden;background:#C9A383}
+.heroi-foto picture{display:block;width:100%;height:100%}
+/* foto do herói por faixa de largura:
+   ≤640px (celular): recorte horizontal original (inalterado)
+   641–900px (tablet, foto acima do texto, larga): foto original completa, sobrancelhas inteiras
+   ≥901px (desktop, painel alto e estreito): recorte vertical da MESMA foto com testa/topo das sobrancelhas,
+   alinhado ao topo, para as sobrancelhas ficarem inteiras no quadro */
+.heroi-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+@media (min-width:641px) and (max-width:900px){.heroi-foto img{object-position:48% 20%}}
+@media (min-width:901px){
+  .heroi-foto img{object-fit:cover;object-position:44% 0}
+}
 
-.chamar{display:inline-block;background:var(--linha-mapeamento);color:var(--papel);text-decoration:none;font-weight:600;font-size:1.0625rem;padding:.95rem 1.6rem;border-radius:var(--raio-botao);border:2px solid var(--linha-mapeamento)}
-.chamar:hover{background:var(--papel);color:var(--linha-mapeamento)}
+.local{display:flex;align-items:center;gap:.45rem;font-size:.9375rem;font-weight:500;color:var(--cacau-suave);margin-bottom:1rem;letter-spacing:.01em}
+.local svg{width:1rem;height:1rem;color:var(--malva);flex:none}
+.rotulo{position:absolute;right:.75rem;bottom:.75rem;background:rgba(248,243,239,.9);color:var(--cacau-suave);font-size:.75rem;line-height:1;padding:.4rem .55rem;border-radius:2px}
 
-/* nota pública */
-.frase{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 14;font-size:clamp(1.9rem,4.2vw,var(--t-frase));line-height:1.15;margin:0;max-width:16ch}
+/* títulos de seção */
+.sec{padding-top:clamp(4rem,8vw,7rem);padding-bottom:clamp(4rem,8vw,7rem)}
+.sec h2{font-size:clamp(2rem,3.6vw,3.1rem);letter-spacing:-.015em;max-width:18ch}
+.intro{margin-top:1rem;color:var(--cacau-suave);max-width:46ch}
 
-h2{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 12;font-size:var(--t-h2);line-height:1.15;margin:0 0 .9rem}
-.loja{font-family:var(--display);font-variation-settings:"opsz" 18;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;margin:0 0 .6rem;font-weight:600}
-address{font-style:normal;max-width:30rem}
-.mapa{display:inline-block;margin-top:.9rem;font-weight:600;text-decoration-color:var(--linha-mapeamento);text-underline-offset:.25em;text-decoration-thickness:2px}
-.mapa:hover{color:var(--linha-mapeamento)}
+/* serviços */
+.servicos h2{font-size:clamp(2rem,3vw,2.6rem)}
+.servicos .env{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:3rem clamp(2.5rem,6vw,6rem);align-items:start}
+.serv-lado{position:sticky;top:1.5rem}
+.quadro{position:relative;margin:1.75rem 0 0;padding:.6rem;background:var(--nude)}
+.quadro img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.grupos{border-top:1px solid var(--cacau)}
+.grupo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:.75rem 2rem;padding:2rem 0 2.1rem;border-bottom:1px solid var(--filete)}
+.grupo h3{font-size:clamp(1.5rem,2.2vw,1.9rem);line-height:1.1}
+.grupo .sobre{margin-top:.6rem;font-size:.9375rem;color:var(--cacau-suave);max-width:24ch}
+.grupo ul{list-style:none;margin:0;padding:0}
+.grupo li{position:relative;padding:.55rem 0 .55rem 1.6rem;border-bottom:1px solid rgba(217,198,186,.6);line-height:1.35}
+.grupo li:last-child{border-bottom:0}
+.grupo li::before{content:"";position:absolute;left:0;top:1.05em;width:.9rem;height:1px;background:var(--malva);transform-origin:left;transition:transform .25s}
+.grupo li:hover::before{transform:scaleX(1.5)}
+.grupo li small{display:block;font-size:.875rem;color:var(--cacau-suave)}
+.valores{margin-top:1.5rem;font-size:.9375rem;color:var(--cacau-suave)}
 
-.sub{font-family:var(--texto);font-size:var(--t-base);font-weight:600;margin:1.6rem 0 .5rem}
-.horario{display:grid;grid-template-columns:max-content 1fr;column-gap:1.5rem;row-gap:.25rem;margin:0;max-width:22rem}
-.horario dt{color:var(--lapis-castanho)}
-.horario dd{margin:0;font-variant-numeric:tabular-nums}
-.servicos{list-style:none;margin:0;padding:0;max-width:30rem}
-.servicos li{font-family:var(--display);font-variation-settings:"opsz" 14;font-weight:500;font-size:1.42rem;line-height:1.3;padding:.55rem 0;border-bottom:1px solid var(--fio-claro)}
-.servicos li:first-child{border-top:1px solid var(--fio-claro)}
-.valores{margin:1rem 0 0;color:var(--lapis-castanho)}
-.confirmar{color:var(--linha-mapeamento);font-weight:600}
+/* como funciona */
+.passos-sec{background:var(--nude)}
+.passos-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem clamp(2.5rem,6vw,6rem);align-items:end}
+.passos-cab .intro{margin:0}
+.arco{position:relative;margin-top:clamp(2.5rem,5vw,4rem)}
+.arco svg.linha-arco{width:100%;height:120px;color:var(--malva);overflow:visible}
+.arco-fill{opacity:.9}
+.arco-fios{opacity:.7}
+.ponto{z-index:1}
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:p}
+.passo{position:relative;padding-right:2rem;counter-increment:p}
+.ponto{position:absolute;left:0;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:var(--osso);border:1.5px solid var(--cacau)}
+.passo:nth-child(1) .ponto{top:-20px}
+.passo:nth-child(2) .ponto{top:-56px}
+.passo:nth-child(3) .ponto{top:-90px}
+.passo:nth-child(4) .ponto{top:-86px}
+.passo .parte{display:block;font-size:.8125rem;color:var(--cacau-suave);letter-spacing:.02em;margin-bottom:.9rem}
+.passo h3{font-size:1.35rem;line-height:1.15;margin-bottom:.5rem}
+.passo h3::before{content:counter(p) ".";font:600 .95rem/1 var(--f-texto);color:var(--malva);margin-right:.5rem;vertical-align:.18em}
+.passo p{font-size:.9375rem;color:var(--cacau-suave);max-width:24ch}
+.passo p a{color:var(--malva);font-weight:600}
 
-.moldura{border:1px dashed var(--lapis-castanho);aspect-ratio:5/2;max-width:30rem;display:flex;align-items:flex-end;padding:1rem;color:var(--lapis-castanho);font-size:var(--t-margem)}
+/* onde fica */
+.onde .env{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem clamp(2.5rem,6vw,6rem);align-items:center}
+.endereco{font-style:normal;margin-top:2rem;padding-left:1.25rem;border-left:1px solid var(--malva);line-height:1.7}
+.endereco strong{font-weight:600}
+.onde .botao{margin-top:2rem}
+.onde .quadro{margin:0}
+.onde .quadro img{aspect-ratio:1000/667;object-position:62% 40%}
 
-.final .corpo p{margin:0 0 1.2rem;max-width:28rem}
+/* confiança */
+.confianca{border-top:1px solid var(--filete);border-bottom:1px solid var(--filete)}
+.confianca .env{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.25rem clamp(2rem,5vw,4.5rem);align-items:center;padding-top:clamp(2.5rem,5vw,3.75rem);padding-bottom:clamp(2.5rem,5vw,3.75rem)}
+.nota{display:flex;align-items:baseline;gap:.9rem}
+.nota b{font-family:var(--f-titulo);font-weight:400;font-size:clamp(2.2rem,3.4vw,2.75rem);line-height:1}
+.estrelas{display:flex;gap:.2rem;color:var(--malva)}
+.estrelas svg{width:.95rem;height:.95rem}
+.confianca h2{font-size:clamp(1.4rem,2vw,1.75rem);max-width:none}
+.confianca p{margin-top:.35rem;font-size:.9375rem;color:var(--cacau-suave)}
+.link{color:var(--malva);font-weight:600;text-underline-offset:.25em;text-decoration-thickness:1px}
+.link:hover{color:var(--cacau)}
 
-footer{margin-top:var(--respiro);border-top:1px solid var(--fio-claro);padding:1.4rem 1.25rem 6rem;font-size:var(--t-margem);color:var(--lapis-castanho)}
-footer .corpo{grid-column:2}
-footer .bloco{margin:0;padding:0}
-footer p{margin:0 0 .5rem;max-width:var(--coluna)}
-footer .links{display:flex;gap:1.5rem;flex-wrap:wrap}
+/* horário */
+.horario .env{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2.5rem clamp(2.5rem,6vw,6rem);align-items:start}
+.dias{margin:0;border-top:1px solid var(--cacau)}
+.dia{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;padding:.85rem .25rem;border-bottom:1px solid var(--filete);transition:background-color .2s}
+.dia dt{font-weight:500}
+.dia dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.dia.fechado dd{color:var(--cacau-suave)}
+.dia.hoje{background:var(--nude)}
+.dia.hoje dt::after{content:"hoje";margin-left:.6rem;font-size:.8125rem;font-weight:500;color:var(--malva)}
+.hr-cta{margin-top:1.75rem}
+.obs{margin-top:1.25rem;font-size:.9375rem;color:var(--cacau-suave)}
 
+/* CTA final */
+.final{background:var(--cacau);color:var(--osso)}
+.final .env{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3rem clamp(2.5rem,6vw,6rem);align-items:center;padding-top:clamp(4rem,8vw,6.5rem);padding-bottom:clamp(4rem,8vw,6.5rem)}
+.final .traco{color:var(--malva-claro);width:9rem;margin-bottom:1.5rem}
+.final h2{font-size:clamp(2.1rem,4vw,3.4rem);max-width:14ch}
+.final p{margin-top:1.1rem;color:#E8DCD5;max-width:38ch}
+.final .botao{margin-top:2rem;background:var(--malva-claro);border-color:var(--malva-claro);color:var(--cacau)}
+.final .botao:hover{background:var(--osso);border-color:var(--osso)}
+.final{overflow:hidden}
+.final .env{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.assinatura{margin:0 calc(-1 * var(--margem)) 0 0;color:var(--malva-claro);width:calc(100% + var(--margem) + 6vw)}
+.assinatura svg{width:100%;height:auto;overflow:visible}
+.assinatura figcaption{margin-top:1.25rem;padding-right:calc(var(--margem) + 6vw);display:flex;justify-content:space-between;font-size:.8125rem;color:#CDB9B0;letter-spacing:.02em}
+
+/* rodapé */
+footer{padding-top:2.75rem;padding-bottom:3rem;font-size:var(--t-peq);color:var(--cacau-suave);line-height:1.65}
+footer .env{display:grid;gap:1rem}
+footer .previa{color:var(--cacau);font-weight:600}
+footer p{max-width:80ch}
+footer .marca{font-size:1.0625rem;color:var(--cacau)}
+
+/* barra fixa (celular) */
 .barra{display:none}
 
-@media (max-width:1000px){
-  :root{--margem:clamp(1.25rem,22vw,32rem)}
-  .arco .rotulo{font-size:22px}
+/* revelação */
+.js .revela{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+.js .revela.visto{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){
+  .js .traco-mask path{stroke-dasharray:1;stroke-dashoffset:1;animation:desenha 1.2s cubic-bezier(.55,.1,.25,1) .25s forwards}
 }
-@media (max-width:760px){
-  .arco .rotulo{font-size:28px}
-  .hero .corpo > .chamar{display:none}
-  .hero .lead{margin-bottom:0}
-  .bloco{grid-template-columns:1fr;row-gap:.35rem}
-  .bloco > .nota-margem{grid-column:1;justify-self:start;text-align:left;max-width:none;margin:0}
-  .bloco > .corpo{grid-column:1}
-  .barra{display:block;position:fixed;left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--fio-claro);padding:.7rem 1rem;z-index:5}
-  .barra .chamar{display:block;text-align:center}
+@keyframes desenha{to{stroke-dashoffset:0}}
+
+@media (max-width:1080px){
+  .menu a:not(.botao){display:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:900px){
+  .moldura-in{grid-template-columns:1fr;min-height:0}
+  .heroi-foto{order:-1;aspect-ratio:3/2}
+  .heroi-txt{padding:1.75rem 1.25rem 1.75rem}
+  .servicos .env,.onde .env,.horario .env,.final .env{grid-template-columns:1fr}
+  .serv-lado{position:static}
+  .confianca .env{grid-template-columns:1fr;gap:.9rem}
+  .passos-cab{grid-template-columns:1fr}
+  .arco svg.linha-arco{display:none}
+  .passos{grid-template-columns:1fr;gap:0;border-left:1px solid var(--malva);margin-left:6px}
+  .passo{padding:0 0 2rem 1.75rem}
+  .passo:last-child{padding-bottom:0}
+  .passo .ponto{top:.35rem!important;left:0}
+  .passo p{max-width:40ch}
+}
+@media (max-width:640px){
+  .topo{padding-top:.8rem;padding-bottom:.8rem}
+  .marca{font-size:1.125rem}
+  .menu .botao{width:2.75rem;height:2.75rem;padding:0;border-radius:50%}
+  .menu .botao span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .menu .botao svg{width:1.3rem;height:1.3rem}
+  .heroi{padding-bottom:3rem}
+  .heroi .env{padding-left:0;padding-right:0}
+  .moldura{padding:0;background:none}
+  .moldura-in{border:0}
+  .heroi-foto{aspect-ratio:auto;height:clamp(16rem,45svh,26rem)}
+  .heroi-foto img{object-position:50% 20%}
+  .heroi-txt{padding:1.15rem var(--margem) 0}
+  .traco{display:none}
+  .local{font-size:.875rem;margin-bottom:.55rem}
+  .heroi h1{font-size:clamp(2rem,8.6vw,2.4rem);max-width:13ch}
+  .heroi .lead{margin-top:.7rem;font-size:1rem;line-height:1.5}
+  .acoes{margin-top:1.1rem;gap:.4rem 1.25rem;align-items:center}
+  .acoes .botao{padding:.95rem 1.25rem}
+  .acoes .botao.linha{padding:.5rem 0;border:0;border-radius:0;background:none;color:var(--cacau-suave);font-weight:500;text-decoration:underline;text-decoration-color:var(--filete);text-underline-offset:.3em}
+  .acoes .botao.linha:hover{color:var(--cacau);background:none}
+  .heroi .fatos{display:none}
+  .grupo{grid-template-columns:1fr;padding:1.6rem 0}
+  .grupo .sobre{max-width:none}
+  .barra{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:.65rem 1rem calc(.65rem + env(safe-area-inset-bottom));background:rgba(248,243,239,.96);border-top:1px solid var(--filete);transform:translateY(110%);transition:transform .3s ease}
+  .barra.ativa{transform:none}
+  .barra .botao{display:flex;width:100%}
+  body{padding-bottom:4.75rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .revela{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
 
-<div class="faixa-previa"><p>Prévia criada pela LB Code a partir de dados públicos. Ainda não é o site oficial do Espaço Flávia Costa.</p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wpp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7z"/></symbol>
+    <symbol id="i-piso" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <!-- sobrancelha afinada (desenho LB Code) -->
+    <symbol id="sobrancelha" viewBox="0 0 300 72">
+      <path fill="currentColor" d="M4 58C46 36 118 17 198 12c38-2 66 9 98 35-34-21-62-27-98-25C130 26 62 45 10 65Z"/>
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M12 60c3-7 6-12 11-16"/><path d="M22 56c2-8 6-13 11-17"/><path d="M33 52c3-8 7-12 12-16"/><path d="M45 48c3-7 7-11 13-14"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
 
-<header class="bloco hero">
-  <p class="nota-margem">Shopping 5ª Avenida<br>Savassi, Belo Horizonte</p>
-  <div class="corpo">
-    <h1 class="sr">Espaço Flávia Costa</h1>
-    <svg class="arco" viewBox="-60 -34 780 250" aria-hidden="true" focusable="false">
-      <path id="sobrancelha" d="M14,190 C140,128 330,78 480,80 C566,82 640,116 700,156" fill="none"/>
-      <line class="guia" x1="14" y1="-20" x2="14" y2="214"/>
-      <line class="guia" x1="476" y1="-20" x2="476" y2="214"/>
-      <line class="guia" x1="700" y1="-20" x2="700" y2="214"/>
-      <text class="rotulo" x="20" y="-10">início</text>
-      <text class="rotulo" x="482" y="-10">arco</text>
-      <text class="rotulo" x="694" y="-10" text-anchor="end">fim</text>
-      <text class="nome"><textPath href="#sobrancelha" startOffset="4">Espaço Flávia Costa</textPath></text>
-    </svg>
-    <p class="lead">Salão de sobrancelhas no <strong>Shopping 5ª Avenida</strong>, 3º piso, na Savassi.</p>
-    <a class="chamar" href="https://wa.me/5531984828588?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio." rel="noopener">Chamar no WhatsApp</a>
-  </div>
+<header class="env topo">
+  <a class="marca" href="#topo" aria-label="Espaço Flávia Costa, início">
+    <svg viewBox="0 0 300 72" aria-hidden="true"><use href="#sobrancelha"/></svg>
+    Espaço Flávia Costa
+  </a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#servicos">Serviços</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#onde-fica">Onde fica</a>
+    <a href="#horario">Horário</a>
+    <a class="botao" href="https://wa.me/5531984828588?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio." rel="noopener" aria-label="Chamar no WhatsApp"><svg aria-hidden="true"><use href="#i-wpp"/></svg><span>Chamar no WhatsApp</span></a>
+  </nav>
 </header>
 
-<main>
-  <section class="bloco" aria-labelledby="t-nota">
-    <p class="nota-margem">Dado público do Google em 10/12/2026</p>
-    <div class="corpo">
-      <h2 id="t-nota" class="sr">Avaliações no Google</h2>
-      <p class="frase">Nota 5,0 no Google, em 166 avaliações.</p>
+<main id="topo">
+<section class="heroi" aria-labelledby="t-heroi">
+  <div class="env">
+    <div class="moldura">
+      <div class="moldura-in">
+        <div class="heroi-txt">
+          <svg class="traco" viewBox="0 0 300 72" aria-hidden="true">
+            <defs>
+              <mask id="m-traco" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="72">
+                <g class="traco-mask"><path d="M2 60C50 38 122 18 200 16c36-1 62 10 96 33" pathLength="1" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/></g>
+              </mask>
+            </defs>
+            <g mask="url(#m-traco)"><use href="#sobrancelha"/></g>
+          </svg>
+          <p class="local">Savassi · Shopping 5ª Avenida</p>
+          <h1 id="t-heroi">Sobrancelhas desenhadas para o seu rosto.</h1>
+          <p class="lead">Design de sobrancelhas e micropigmentação no 3º piso, Loja 21C. Com hora marcada, para mulheres e homens.</p>
+          <div class="acoes">
+            <a class="botao" id="cta-heroi" href="https://wa.me/5531984828588?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio." rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
+            <a class="botao linha" href="#servicos">Ver serviços</a>
+          </div>
+          <ul class="fatos">
+            <li><svg aria-hidden="true"><use href="#i-piso"/></svg>Rua Alagoas, 1314</li>
+            <li><svg aria-hidden="true"><use href="#i-relogio"/></svg>Segunda a sábado, com hora marcada</li>
+          </ul>
+        </div>
+        <figure class="heroi-foto">
+          <picture>
+            <source media="(min-width:901px)" srcset="images/olhar-close-testa-800.webp 800w, images/olhar-close-testa-1200.webp 1200w" sizes="40vw" width="1200" height="843">
+            <source media="(min-width:641px)" srcset="images/olhar-close-topo-800.webp 800w, images/olhar-close-topo-1200.webp 1200w" sizes="90vw" width="1200" height="800">
+            <source media="(max-width:640px)" srcset="images/olhar-close-700.webp 700w, images/olhar-close-1200.webp 1200w" sizes="100vw" width="1200" height="800">
+            <img src="images/olhar-close-retrato-900.webp" width="900" height="1080" alt="Close do rosto de uma mulher negra de sobrancelhas cheias e bem desenhadas, olhando para a câmera, sobre fundo nude quente" fetchpriority="high">
+          </picture>
+          <figcaption class="rotulo">imagem ilustrativa</figcaption>
+        </figure>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="bloco" aria-labelledby="t-onde">
-    <p class="nota-margem">Endereço e horário da ficha pública do Google, consultada em 10/12/2026</p>
-    <div class="corpo">
-      <h2 id="t-onde">Onde fica</h2>
-      <p class="loja">Loja 21C, 3º piso</p>
-      <address>Shopping 5ª Avenida<br>Rua Alagoas, 1314, Savassi<br>Belo Horizonte, MG, 30130-160</address>
-      <h3 class="sub">Horário</h3>
-      <dl class="horario">
-        <dt>Segunda</dt><dd>13h às 19h</dd>
-        <dt>Terça a sexta</dt><dd>9h30 às 19h</dd>
-        <dt>Sábado</dt><dd>9h30 às 13h30</dd>
-        <dt>Domingo</dt><dd>fechado</dd>
+<section class="sec servicos" id="servicos" aria-labelledby="t-servicos">
+  <div class="env">
+    <div class="serv-lado revela">
+      <h2 id="t-servicos">Sobrancelhas, lábios, olhos e pele</h2>
+      <p class="intro">Do design de todo mês à micropigmentação, que dura mais que a maquiagem. Escolha pelo WhatsApp e combine o horário.</p>
+      <figure class="quadro">
+        <img src="images/dois-olhares-960.webp" width="960" height="540" alt="Dois olhares lado a lado, de pessoas com tons de pele diferentes" loading="lazy">
+        <figcaption class="rotulo">imagem ilustrativa</figcaption>
+      </figure>
+    </div>
+    <div class="revela">
+      <div class="grupos">
+        <div class="grupo">
+          <div>
+            <h3>Sobrancelhas</h3>
+            <p class="sobre">Forma, cor e preenchimento dos fios.</p>
+          </div>
+          <ul>
+            <li>Design de sobrancelhas<small>feminino e masculino</small></li>
+            <li>Micropigmentação de sobrancelhas</li>
+            <li>Brows Lifting</li>
+            <li>Henna</li>
+            <li>Coloração</li>
+          </ul>
+        </div>
+        <div class="grupo">
+          <div>
+            <h3>Lábios e olhos</h3>
+            <p class="sobre">Cor e contorno que acompanham o dia inteiro.</p>
+          </div>
+          <ul>
+            <li>Micropigmentação labial</li>
+            <li>Nutri Gloss</li>
+            <li>Micropigmentação de pálpebras</li>
+          </ul>
+        </div>
+        <div class="grupo">
+          <div>
+            <h3>Pele e cílios</h3>
+            <p class="sobre">Curvatura dos cílios e pele do rosto lisa.</p>
+          </div>
+          <ul>
+            <li>Lash Lifting</li>
+            <li>Epilação egípcia facial</li>
+          </ul>
+        </div>
+      </div>
+      <p class="valores">Valores de cada serviço: <span class="confirmar">[CONFIRMAR]</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec passos-sec" id="como-funciona" aria-labelledby="t-passos">
+  <div class="env">
+    <div class="passos-cab revela">
+      <h2 id="t-passos">Como marcar, do início ao arco</h2>
+      <p class="intro">Uma sobrancelha se desenha em pontos: início, corpo, arco e cauda. Marcar o seu horário segue o mesmo caminho.</p>
+    </div>
+    <div class="arco revela">
+      <svg class="linha-arco" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <symbol id="sobrancelha-grande" viewBox="0 0 1000 120" preserveAspectRatio="none">
+        <path class="arco-fill" d="M0 91.0 L7 90.0 L15 88.9 L24 87.6 L34 86.2 L45 84.6 L57 83.0 L69 81.2 L82 79.4 L95 77.4 L109 75.5 L124 73.5 L138 71.4 L153 69.4 L167 67.3 L182 65.3 L196 63.3 L210 61.3 L224 59.4 L237 57.6 L250 55.8 L263 54.1 L276 52.3 L289 50.5 L302 48.6 L315 46.8 L329 44.9 L342 43.0 L356 41.1 L369 39.3 L382 37.5 L396 35.7 L409 33.9 L421 32.2 L434 30.6 L446 29.0 L458 27.6 L469 26.2 L480 24.9 L490 23.7 L500 22.6 L509 21.6 L518 20.7 L526 19.9 L534 19.1 L541 18.4 L548 17.8 L555 17.2 L561 16.7 L567 16.3 L573 15.9 L579 15.6 L584 15.4 L590 15.2 L596 15.0 L601 14.9 L607 14.8 L612 14.8 L618 14.8 L624 14.9 L630 15.0 L636 15.1 L642 15.3 L647 15.4 L653 15.6 L658 15.8 L663 16.0 L668 16.3 L672 16.6 L677 17.0 L682 17.5 L688 18.0 L693 18.7 L699 19.5 L705 20.3 L711 21.3 L718 22.5 L725 23.8 L733 25.2 L741 26.8 L750 28.7 L760 30.8 L771 33.2 L783 36.0 L796 39.0 L809 42.3 L823 45.8 L838 49.4 L853 53.2 L868 57.0 L882 60.8 L897 64.6 L912 68.4 L926 72.0 L939 75.6 L952 78.9 L964 82.0 L975 84.9 L985 87.4 L993 89.6 L1000 91.4 L1000 92.6 L993 91.1 L985 89.3 L975 87.1 L964 84.7 L952 82.1 L939 79.3 L926 76.3 L912 73.2 L897 70.0 L882 66.7 L868 63.4 L853 60.2 L838 57.0 L823 53.9 L809 50.9 L796 48.1 L783 45.5 L771 43.2 L760 41.1 L750 39.3 L741 37.8 L733 36.5 L725 35.3 L718 34.2 L711 33.3 L705 32.4 L699 31.8 L693 31.2 L688 30.7 L682 30.3 L677 29.9 L672 29.7 L668 29.5 L663 29.3 L658 29.2 L653 29.2 L647 29.1 L642 29.1 L636 29.0 L630 29.0 L624 28.9 L618 28.9 L612 28.9 L607 29.0 L601 29.1 L596 29.2 L590 29.4 L584 29.7 L579 30.0 L573 30.3 L567 30.7 L561 31.2 L555 31.7 L548 32.3 L541 33.0 L534 33.7 L526 34.5 L518 35.4 L509 36.4 L500 37.4 L490 38.6 L480 39.8 L469 41.2 L458 42.7 L446 44.2 L434 45.8 L421 47.6 L409 49.3 L396 51.2 L382 53.0 L369 54.9 L356 56.9 L342 58.8 L329 60.8 L315 62.7 L302 64.7 L289 66.6 L276 68.5 L263 70.4 L250 72.2 L237 74.0 L224 76.0 L210 78.0 L196 80.0 L182 82.1 L167 84.3 L153 86.4 L138 88.5 L124 90.7 L109 92.8 L95 94.8 L82 96.8 L69 98.8 L57 100.6 L45 102.3 L34 104.0 L24 105.5 L15 106.8 L7 108.0 L0 109.0Z" fill="currentColor"/>
+        <path class="arco-fios" d="M4 107.0 q5 -19.3 12 -27.6 M16 105.8 q4 -21.1 9 -30.2 M25 104.5 q4 -20.9 9 -29.9 M33 103.0 q5 -18.8 13 -26.8 M41 101.4 q5 -22.4 12 -32.0 M49 101.3 q4 -21.4 11 -30.6 M64 97.8 q9 -14.4 23 -20.6 M79 95.8 q6 -16.0 15 -22.8 M89 93.9 q7 -13.3 16 -19.0 M99 93.8 q11 -13.5 27 -19.3 M112 91.8 q10 -14.1 24 -20.2 M125 89.7 q6 -13.0 15 -18.5 M134 87.6 q10 -14.2 25 -20.3 M145 85.4 q9 -14.2 23 -20.3 M156 85.4 q11 -15.1 27 -21.5 M167 83.3 q9 -14.4 23 -20.6 M183 81.1 q10 -13.5 26 -19.3 M201 79.0 q6 -13.9 16 -19.8 M217 76.9 q7 -14.0 16 -20.1 M226 75.0 q10 -15.0 25 -21.4 M241 73.0 q11 -13.3 28 -19.0 M257 69.4 q9 -14.2 24 -20.3 M271 67.5 q11 -15.4 27 -22.0 M285 65.6 q10 -12.2 25 -17.5 M302 63.7 q10 -15.4 24 -22.1 M320 61.7 q7 -13.2 19 -18.9 M337 57.8 q6 -13.4 14 -19.2 M349 55.9 q6 -12.0 16 -17.1 M368 53.9 q6 -12.5 16 -17.9 M382 52.0 q11 -11.9 28 -17.0 M398 50.2 q9 -14.6 23 -20.9 M418 46.6 q11 -12.4 28 -17.7 M434 44.8 q8 -14.5 20 -20.7 M456 41.7 q7 -11.9 16 -17.0 M470 40.2 q7 -12.9 18 -18.4 M489 37.6 q7 -11.1 18 -15.9 M506 35.4 q8 -13.0 20 -18.6 M529 33.5 q10 -12.8 25 -18.2 M549 31.3 q10 -11.0 25 -15.8" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        </symbol>
+        <use href="#sobrancelha-grande"/>
+      </svg>
+      <ol class="passos">
+        <li class="passo"><span class="ponto" aria-hidden="true"></span><span class="parte">início</span>
+          <h3>Chame no WhatsApp</h3>
+          <p>Diga qual serviço quer fazer. <a href="https://wa.me/5531984828588?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio." rel="noopener">Chamar no WhatsApp</a></p></li>
+        <li class="passo"><span class="ponto" aria-hidden="true"></span><span class="parte">corpo</span>
+          <h3>Combine o horário</h3>
+          <p>O atendimento é com hora marcada, de segunda a sábado.</p></li>
+        <li class="passo"><span class="ponto" aria-hidden="true"></span><span class="parte">arco</span>
+          <h3>Suba ao 3º piso</h3>
+          <p>No Shopping 5ª Avenida, Loja 21C, na Rua Alagoas.</p></li>
+        <li class="passo"><span class="ponto" aria-hidden="true"></span><span class="parte">cauda</span>
+          <h3>Atendimento no horário marcado</h3>
+          <p>Para mulheres e homens.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec onde" id="onde-fica" aria-labelledby="t-onde">
+  <div class="env">
+    <div class="revela">
+      <h2 id="t-onde">Na Savassi, sem procurar porta na rua</h2>
+      <p class="intro">O espaço fica dentro do Shopping 5ª Avenida. Entre pelo shopping, suba ao 3º piso e procure a Loja 21C.</p>
+      <address class="endereco">
+        <strong>Shopping 5ª Avenida</strong><br>
+        Rua Alagoas, 1314, Loja 21C, 3º piso<br>
+        Savassi, Belo Horizonte, MG, 30130-160
+      </address>
+      <a class="botao linha" href="https://www.google.com/maps?cid=17839351725532673875" rel="noopener">Abrir no mapa</a>
+    </div>
+    <figure class="quadro revela">
+      <img src="images/retrato-estudio-1000.webp" width="1000" height="667" alt="Retrato de mulher de cabelo cacheado curto e sobrancelhas arqueadas, em estúdio de fundo nude" loading="lazy">
+      <figcaption class="rotulo">imagem ilustrativa</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="confianca" aria-labelledby="t-confianca">
+  <div class="env revela">
+    <div class="nota">
+      <b>5,0</b>
+      <span class="estrelas" role="img" aria-label="5 de 5 estrelas">
+        <svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg>
+      </span>
+    </div>
+    <div>
+      <h2 id="t-confianca">Quem já foi, avaliou</h2>
+      <p>Nota 5,0 em 166 avaliações no Google. Dado público do Google em 10/12/2026.</p>
+    </div>
+    <a class="link" href="https://www.google.com/maps?cid=17839351725532673875" rel="noopener">Ler as avaliações no Google</a>
+  </div>
+</section>
+
+<section class="sec horario" id="horario" aria-labelledby="t-horario">
+  <div class="env">
+    <div class="revela">
+      <h2 id="t-horario">Horário</h2>
+      <p class="intro">Atendimento com hora marcada. Combine o seu pelo WhatsApp antes de ir.</p>
+      <a class="botao linha hr-cta" href="https://wa.me/5531984828588?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio." rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
+    </div>
+    <div class="revela">
+      <dl class="dias">
+        <div class="dia" data-dia="1"><dt>Segunda</dt><dd>13h às 19h</dd></div>
+        <div class="dia" data-dia="2"><dt>Terça</dt><dd>9h30 às 19h</dd></div>
+        <div class="dia" data-dia="3"><dt>Quarta</dt><dd>9h30 às 19h</dd></div>
+        <div class="dia" data-dia="4"><dt>Quinta</dt><dd>9h30 às 19h</dd></div>
+        <div class="dia" data-dia="5"><dt>Sexta</dt><dd>9h30 às 19h</dd></div>
+        <div class="dia" data-dia="6"><dt>Sábado</dt><dd>9h30 às 13h30</dd></div>
+        <div class="dia fechado" data-dia="0"><dt>Domingo</dt><dd>Fechado</dd></div>
       </dl>
-      <a class="mapa" href="https://www.google.com/maps?cid=17839351725532673875" rel="noopener">Abrir no mapa</a>
+      <p class="obs">Horário da ficha pública do Google. Feriados e datas especiais: <span class="confirmar">[CONFIRMAR]</span></p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="bloco" aria-labelledby="t-servicos">
-    <p class="nota-margem">Serviços da descrição da ficha do Google<br>Valores: <span class="confirmar">[CONFIRMAR]</span></p>
-    <div class="corpo">
-      <h2 id="t-servicos">Serviços</h2>
-      <ul class="servicos">
-        <li>Design de sobrancelhas feminino e masculino</li>
-        <li>Micropigmentação de sobrancelhas, labial e de pálpebras</li>
-        <li>Nutri Gloss</li>
-        <li>Lash Lifting</li>
-        <li>Brows Lifting</li>
-        <li>Henna</li>
-        <li>Coloração</li>
-        <li>Epilação egípcia facial</li>
-      </ul>
-      <p class="valores">Valores de cada serviço: <span class="confirmar">[CONFIRMAR com o espaço]</span></p>
+<section class="final escuro" aria-labelledby="t-final">
+  <div class="env">
+    <div class="revela">
+      <h2 id="t-final">Marque o seu horário na Savassi</h2>
+      <p>Mande uma mensagem, diga o serviço e combine o dia direto com o espaço.</p>
+      <a class="botao" id="cta-final" href="https://wa.me/5531984828588?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio." rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
     </div>
-  </section>
-
-  <section class="bloco" aria-labelledby="t-fotos">
-    <p class="nota-margem">Espaço reservado</p>
-    <div class="corpo">
-      <h2 id="t-fotos">O espaço</h2>
-      <div class="moldura" role="img" aria-label="Espaço reservado para foto do salão">[foto ilustrativa — trocar pela do cliente]</div>
-    </div>
-  </section>
-
-  <section class="bloco final" aria-labelledby="t-final">
-    <p class="nota-margem">Atendimento pelo celular da ficha do Google</p>
-    <div class="corpo">
-      <h2 id="t-final">Marque seu horário</h2>
-      <p>O atendimento é com hora marcada. Mande uma mensagem e combine o dia direto com o espaço.</p>
-      <a class="chamar" href="https://wa.me/5531984828588?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio." rel="noopener">Chamar no WhatsApp</a>
-    </div>
-  </section>
+    <figure class="assinatura revela" aria-hidden="true">
+      <svg viewBox="0 0 1000 120"><use href="#sobrancelha-grande"/></svg>
+      <figcaption><span>início</span><span>corpo</span><span>arco</span><span>cauda</span></figcaption>
+    </figure>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="bloco">
-    <div class="corpo">
-      <p>Prévia criada pela LB Code a partir de dados públicos (ficha do Google, consultada em 10/12/2026). Ainda não é o site oficial.</p>
-      <p class="links"><a href="#remover">Pedir a remoção desta prévia</a> <a href="#privacidade">Privacidade</a></p>
-    </div>
+  <div class="env">
+    <span class="marca">Espaço Flávia Costa</span>
+    <p>Shopping 5ª Avenida, Rua Alagoas, 1314, Loja 21C, 3º piso, Savassi, Belo Horizonte, MG, 30130-160 · <a href="tel:+5531984828588">(31) 98482-8588</a><br>
+    CNPJ 30.611.997/0001-87, FM Costa Empreendimentos de Estética Ltda.</p>
+    <p class="previa">Prévia criada pela LB Code a partir de dados públicos. Ainda não é o site oficial.</p>
+    <p>Fontes: ficha pública do Google do Espaço Flávia Costa, consultada em 10/12/2026 (endereço, telefone, horário, serviços, nota e número de avaliações). O número do botão é o celular da ficha; WhatsApp <span class="confirmar">[CONFIRMAR]</span>. Fotos do espaço e dos trabalhos: <span class="confirmar">[CONFIRMAR]</span>.</p>
+    <p>Imagens ilustrativas de banco livre (licença CC0), não são trabalhos do espaço: close de rosto e retrato em estúdio, @RootedColors (Nappy); dois olhares, Soroush Karimi (StockSnap). Os traços de sobrancelha são desenhos da LB Code.</p>
   </div>
 </footer>
 
-<div class="barra"><a class="chamar" href="https://wa.me/5531984828588?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio." rel="noopener">Chamar no WhatsApp</a></div>
+<div class="barra" id="barra" aria-hidden="true">
+  <a class="botao" href="https://wa.me/5531984828588?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio." rel="noopener" tabindex="-1"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
+</div>
 
+<script>
+(function(){
+  // dia de hoje no horário (fuso de BH)
+  try{
+    var nomes={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+    var d=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'America/Sao_Paulo'}).format(new Date());
+    var el=document.querySelector('.dia[data-dia="'+nomes[d]+'"]');
+    if(el) el.classList.add('hoje');
+  }catch(e){}
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.revela').forEach(function(e){e.classList.add('visto')});return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}});
+  },{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.revela').forEach(function(e){io.observe(e)});
+  // barra fixa: só quando nenhum dos botões principais está visível
+  var barra=document.getElementById('barra'),vis={};
+  var io2=new IntersectionObserver(function(es){
+    es.forEach(function(e){vis[e.target.id]=e.isIntersecting});
+    var on=!vis['cta-heroi']&&!vis['cta-final'];
+    barra.classList.toggle('ativa',on);
+    barra.setAttribute('aria-hidden',on?'false':'true');
+    barra.querySelector('a').tabIndex=on?0:-1;
+  });
+  ['cta-heroi','cta-final'].forEach(function(id){io2.observe(document.getElementById(id))});
+})();
+</script>
 </body>
 </html>
