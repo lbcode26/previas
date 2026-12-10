@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Espaço Flávia Costa · salão de sobrancelhas na Savassi, Belo Horizonte</title>
+<meta name="description" content="Espaço Flávia Costa: salão de sobrancelhas no Shopping 5ª Avenida, loja 21C, 3º piso, Savassi, Belo Horizonte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* cores (tokens.json) */
+  --linha-mapeamento:#C8104F;
+  --henna-escura:#2B1A12;
+  --lapis-castanho:#6E5547;
+  --fio-claro:#E9DCD6;
+  --papel:#FFFFFF;
+  /* tipo */
+  --display:"Bodoni Moda",Didot,"Times New Roman",serif;
+  --texto:"Hanken Grotesk","Helvetica Neue",sans-serif;
+  --t-margem:.8125rem;   /* 13 */
+  --t-base:1.0625rem;    /* 17 */
+  --t-lead:1.42rem;      /* 22.7 */
+  --t-h2:1.875rem;       /* 30 */
+  --t-frase:2.5rem;      /* 40 */
+  /* espaço */
+  --coluna:36rem;
+  --margem:clamp(1.25rem,34vw,32rem);
+  --respiro:clamp(3rem,8vw,6.5rem);
+  --raio-botao:2px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--henna-escura);font-family:var(--texto);font-size:var(--t-base);line-height:1.6;-webkit-font-smoothing:antialiased}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--linha-mapeamento);outline-offset:3px}
+
+.faixa-previa{border-bottom:1px solid var(--fio-claro);color:var(--lapis-castanho);font-size:var(--t-margem);padding:.6rem 1.25rem}
+.faixa-previa p{margin:0;max-width:calc(var(--coluna) + var(--margem));padding-left:0}
+
+/* grade editorial: margem larga + coluna estreita */
+.bloco{display:grid;grid-template-columns:var(--margem) minmax(0,var(--coluna));column-gap:clamp(1.25rem,3vw,3rem);padding:0 1.25rem;margin-top:var(--respiro)}
+.bloco > .nota-margem{grid-column:1;justify-self:end;text-align:right;max-width:13rem;margin:.55rem 0 0;font-size:var(--t-margem);line-height:1.45;color:var(--lapis-castanho)}
+.bloco > .corpo{grid-column:2}
+
+/* hero */
+.hero{margin-top:clamp(2rem,6vw,5rem)}
+/* correção 10/12/2026: o "E" de "Espaço" era cortado no celular (o Chrome recorta o texto em textPath na borda
+   esquerda da viewBox). viewBox estendida 60 unidades à esquerda (abaixo); o SVG é alargado e deslocado na mesma
+   proporção (780/720), então escala e posição do desenho não mudam em nenhuma largura. */
+.arco{display:block;width:calc(100% * 780 / 720);margin-left:calc(-100% * 60 / 720);margin-right:calc(-100% * 60 / 720);height:auto;overflow:visible}
+.arco .nome{font-family:var(--display);font-style:italic;font-weight:500;font-size:78px;fill:var(--linha-mapeamento);font-variation-settings:"opsz" 72}
+.arco .guia{stroke:var(--fio-claro);stroke-width:1}
+.arco .rotulo{font-family:var(--texto);font-size:15px;fill:var(--lapis-castanho)}
+.lead{font-size:var(--t-lead);line-height:1.4;margin:1.4rem 0 1.8rem;max-width:30rem}
+.lead strong{font-weight:600}
+
+.chamar{display:inline-block;background:var(--linha-mapeamento);color:var(--papel);text-decoration:none;font-weight:600;font-size:1.0625rem;padding:.95rem 1.6rem;border-radius:var(--raio-botao);border:2px solid var(--linha-mapeamento)}
+.chamar:hover{background:var(--papel);color:var(--linha-mapeamento)}
+
+/* nota pública */
+.frase{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 14;font-size:clamp(1.9rem,4.2vw,var(--t-frase));line-height:1.15;margin:0;max-width:16ch}
+
+h2{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 12;font-size:var(--t-h2);line-height:1.15;margin:0 0 .9rem}
+.loja{font-family:var(--display);font-variation-settings:"opsz" 18;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;margin:0 0 .6rem;font-weight:600}
+address{font-style:normal;max-width:30rem}
+.mapa{display:inline-block;margin-top:.9rem;font-weight:600;text-decoration-color:var(--linha-mapeamento);text-underline-offset:.25em;text-decoration-thickness:2px}
+.mapa:hover{color:var(--linha-mapeamento)}
+
+.sub{font-family:var(--texto);font-size:var(--t-base);font-weight:600;margin:1.6rem 0 .5rem}
+.horario{display:grid;grid-template-columns:max-content 1fr;column-gap:1.5rem;row-gap:.25rem;margin:0;max-width:22rem}
+.horario dt{color:var(--lapis-castanho)}
+.horario dd{margin:0;font-variant-numeric:tabular-nums}
+.servicos{list-style:none;margin:0;padding:0;max-width:30rem}
+.servicos li{font-family:var(--display);font-variation-settings:"opsz" 14;font-weight:500;font-size:1.42rem;line-height:1.3;padding:.55rem 0;border-bottom:1px solid var(--fio-claro)}
+.servicos li:first-child{border-top:1px solid var(--fio-claro)}
+.valores{margin:1rem 0 0;color:var(--lapis-castanho)}
+.confirmar{color:var(--linha-mapeamento);font-weight:600}
+
+.moldura{border:1px dashed var(--lapis-castanho);aspect-ratio:5/2;max-width:30rem;display:flex;align-items:flex-end;padding:1rem;color:var(--lapis-castanho);font-size:var(--t-margem)}
+
+.final .corpo p{margin:0 0 1.2rem;max-width:28rem}
+
+footer{margin-top:var(--respiro);border-top:1px solid var(--fio-claro);padding:1.4rem 1.25rem 6rem;font-size:var(--t-margem);color:var(--lapis-castanho)}
+footer .corpo{grid-column:2}
+footer .bloco{margin:0;padding:0}
+footer p{margin:0 0 .5rem;max-width:var(--coluna)}
+footer .links{display:flex;gap:1.5rem;flex-wrap:wrap}
+
+.barra{display:none}
+
+@media (max-width:1000px){
+  :root{--margem:clamp(1.25rem,22vw,32rem)}
+  .arco .rotulo{font-size:22px}
+}
+@media (max-width:760px){
+  .arco .rotulo{font-size:28px}
+  .hero .corpo > .chamar{display:none}
+  .hero .lead{margin-bottom:0}
+  .bloco{grid-template-columns:1fr;row-gap:.35rem}
+  .bloco > .nota-margem{grid-column:1;justify-self:start;text-align:left;max-width:none;margin:0}
+  .bloco > .corpo{grid-column:1}
+  .barra{display:block;position:fixed;left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--fio-claro);padding:.7rem 1rem;z-index:5}
+  .barra .chamar{display:block;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="faixa-previa"><p>Prévia criada pela LB Code a partir de dados públicos. Ainda não é o site oficial do Espaço Flávia Costa.</p></div>
+
+<header class="bloco hero">
+  <p class="nota-margem">Shopping 5ª Avenida<br>Savassi, Belo Horizonte</p>
+  <div class="corpo">
+    <h1 class="sr">Espaço Flávia Costa</h1>
+    <svg class="arco" viewBox="-60 -34 780 250" aria-hidden="true" focusable="false">
+      <path id="sobrancelha" d="M14,190 C140,128 330,78 480,80 C566,82 640,116 700,156" fill="none"/>
+      <line class="guia" x1="14" y1="-20" x2="14" y2="214"/>
+      <line class="guia" x1="476" y1="-20" x2="476" y2="214"/>
+      <line class="guia" x1="700" y1="-20" x2="700" y2="214"/>
+      <text class="rotulo" x="20" y="-10">início</text>
+      <text class="rotulo" x="482" y="-10">arco</text>
+      <text class="rotulo" x="694" y="-10" text-anchor="end">fim</text>
+      <text class="nome"><textPath href="#sobrancelha" startOffset="4">Espaço Flávia Costa</textPath></text>
+    </svg>
+    <p class="lead">Salão de sobrancelhas no <strong>Shopping 5ª Avenida</strong>, 3º piso, na Savassi.</p>
+    <a class="chamar" href="https://wa.me/5531984828588?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio." rel="noopener">Chamar no WhatsApp</a>
+  </div>
+</header>
+
+<main>
+  <section class="bloco" aria-labelledby="t-nota">
+    <p class="nota-margem">Dado público do Google em 10/12/2026</p>
+    <div class="corpo">
+      <h2 id="t-nota" class="sr">Avaliações no Google</h2>
+      <p class="frase">Nota 5,0 no Google, em 166 avaliações.</p>
+    </div>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-onde">
+    <p class="nota-margem">Endereço e horário da ficha pública do Google, consultada em 10/12/2026</p>
+    <div class="corpo">
+      <h2 id="t-onde">Onde fica</h2>
+      <p class="loja">Loja 21C, 3º piso</p>
+      <address>Shopping 5ª Avenida<br>Rua Alagoas, 1314, Savassi<br>Belo Horizonte, MG, 30130-160</address>
+      <h3 class="sub">Horário</h3>
+      <dl class="horario">
+        <dt>Segunda</dt><dd>13h às 19h</dd>
+        <dt>Terça a sexta</dt><dd>9h30 às 19h</dd>
+        <dt>Sábado</dt><dd>9h30 às 13h30</dd>
+        <dt>Domingo</dt><dd>fechado</dd>
+      </dl>
+      <a class="mapa" href="https://www.google.com/maps?cid=17839351725532673875" rel="noopener">Abrir no mapa</a>
+    </div>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-servicos">
+    <p class="nota-margem">Serviços da descrição da ficha do Google<br>Valores: <span class="confirmar">[CONFIRMAR]</span></p>
+    <div class="corpo">
+      <h2 id="t-servicos">Serviços</h2>
+      <ul class="servicos">
+        <li>Design de sobrancelhas feminino e masculino</li>
+        <li>Micropigmentação de sobrancelhas, labial e de pálpebras</li>
+        <li>Nutri Gloss</li>
+        <li>Lash Lifting</li>
+        <li>Brows Lifting</li>
+        <li>Henna</li>
+        <li>Coloração</li>
+        <li>Epilação egípcia facial</li>
+      </ul>
+      <p class="valores">Valores de cada serviço: <span class="confirmar">[CONFIRMAR com o espaço]</span></p>
+    </div>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-fotos">
+    <p class="nota-margem">Espaço reservado</p>
+    <div class="corpo">
+      <h2 id="t-fotos">O espaço</h2>
+      <div class="moldura" role="img" aria-label="Espaço reservado para foto do salão">[foto ilustrativa — trocar pela do cliente]</div>
+    </div>
+  </section>
+
+  <section class="bloco final" aria-labelledby="t-final">
+    <p class="nota-margem">Atendimento pelo celular da ficha do Google</p>
+    <div class="corpo">
+      <h2 id="t-final">Marque seu horário</h2>
+      <p>O atendimento é com hora marcada. Mande uma mensagem e combine o dia direto com o espaço.</p>
+      <a class="chamar" href="https://wa.me/5531984828588?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio." rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="bloco">
+    <div class="corpo">
+      <p>Prévia criada pela LB Code a partir de dados públicos (ficha do Google, consultada em 10/12/2026). Ainda não é o site oficial.</p>
+      <p class="links"><a href="#remover">Pedir a remoção desta prévia</a> <a href="#privacidade">Privacidade</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="barra"><a class="chamar" href="https://wa.me/5531984828588?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio." rel="noopener">Chamar no WhatsApp</a></div>
+
+</body>
+</html>
