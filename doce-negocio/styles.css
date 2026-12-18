@@ -279,3 +279,41 @@ dialog::backdrop { background: rgba(42,30,23,.5); }
   .shop-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; align-items: start; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- v2: Receitas próprias, Cálculo parcial, Pendências, Modo de preparo e Embalagens ---------- */
+.badge.own { background: var(--sage-soft); color: var(--sage); border: 1px solid rgba(47,111,78,.22); }
+.badge.prof { background: var(--cream-2); color: var(--ink-2); }
+.badge.partial { background: var(--amber-soft); color: var(--amber-ink); border: 1px solid rgba(201,122,22,.32); font-weight: 700; }
+
+.partial-box { margin-bottom: 14px; }
+.partial-box p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+.issues { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
+.issues li { line-height: 1.45; }
+.issues .btn { margin-left: 6px; vertical-align: middle; }
+
+.card.pending { background: #FFFBF3; border-color: rgba(201,122,22,.38); }
+.card.pending h2 { color: var(--amber-ink); }
+.card.pending ul { margin: 10px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: .93rem; color: var(--ink-2); }
+
+.steps { margin: 12px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: .95rem; color: var(--ink); }
+.steps li { padding-left: 4px; line-height: 1.55; }
+.steps li::marker { font-weight: 700; color: var(--terra-dark); }
+
+.ing-line.gone { background: #FFF5F3; border-color: rgba(163,58,42,.35); }
+.sub-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; width: 100%; }
+.sub-row label { font-size: .82rem; font-weight: 600; color: var(--ink-2); }
+.sub-row select { flex: 1 1 200px; min-height: 40px; }
+
+.ed-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(80px, .7fr) 76px 40px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.ed-row:last-child { border-bottom: 0; }
+@media (max-width: 560px) {
+  .ed-row { grid-template-columns: minmax(0, 1fr) 82px 40px; }
+  .ed-row select:first-child { grid-column: 1 / -1; }
+}
+
+.field-err { display: block; color: var(--danger); font-size: .82rem; font-weight: 600; margin-top: 4px; }
+.field-err[hidden] { display: none; }
+
+.shop-sec { margin: 16px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 1rem; color: var(--ink-2); }
+.total-line.sub { font-weight: 600; font-size: .95rem; color: var(--ink-2); border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 8px; }
+[hidden] { display: none !important; }
