@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Doce Negócio — Precificação, custos e compras para quem vende doces</title>
+  <meta name="description" content="Aplicativo web para calcular o custo real de cada doce, entender Margem × Markup e gerar a lista de compras com embalagens. Direto no celular, pagamento único de R$ 27,00 e garantia de 7 dias.">
+  <meta name="theme-color" content="#FBF7F2">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Doce Negócio — Saiba quanto cada doce custa e defina seu preço com clareza">
+  <meta property="og:description" content="Custos, Margem × Markup e lista de compras no celular. Pagamento único de R$ 27,00, sem mensalidade.">
+  <meta property="og:image" content="assets/app-simulador.webp">
+
+  <!-- Favicon: apenas o emblema (uso reduzido da marca) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23C86843'/%3E%3Cstop offset='1' stop-color='%239A4A2B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='48' height='48' rx='14' fill='url(%23g)'/%3E%3Ctext x='26' y='36' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='600' font-size='30' fill='%23FBF7F2'%3Ed%3C/text%3E%3Ccircle cx='41' cy='13' r='4' fill='%232F6F4E' stroke='%23FBF7F2' stroke-width='1.6'/%3E%3C/svg%3E">
+
+  <!-- Fontes (display=swap para não travar a primeira pintura) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
+  <!-- Imagem do hero com prioridade -->
+  <link rel="preload" as="image" href="assets/app-simulador.webp" type="image/webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- =========================================================
+       1. HEADER
+       ========================================================= -->
+  <header class="site-header" id="topo">
+    <div class="container site-header__inner">
+      <a class="brand" href="#topo" aria-label="Doce Negócio — voltar ao topo">
+        <img src="assets/logo-doce-negocio.svg" alt="Doce Negócio" width="280" height="56" class="brand__logo">
+      </a>
+      <a class="btn btn--ghost btn--sm" href="#oferta">Ver oferta</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- =========================================================
+         1. HERO
+         ========================================================= -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="pill pill--season">
+            <span class="pill__dot" aria-hidden="true"></span>
+            Para suas encomendas de fim de ano — e para vender com clareza o ano todo
+          </p>
+
+          <h1 class="hero__title" id="hero-title">
+            Saiba quanto cada doce <em>realmente</em> custa — e cobre com segurança.
+          </h1>
+
+          <p class="hero__lead">
+            O <strong>Doce Negócio</strong> é um aplicativo simples, feito para o celular, que soma ingredientes,
+            embalagem, tempo, gás e taxas, mostra a diferença entre <strong>Margem e Markup</strong> e ainda monta a sua
+            lista de compras. Sem planilha quebrando, sem mensalidade.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="#checkout-link" data-checkout-cta="hero">
+              <span class="btn__label">Quero o Doce Negócio — <span class="num">R$&nbsp;27,00</span></span>
+            </a>
+            <ul class="trust-list" aria-label="Condições da compra">
+              <li><svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10.5l3.5 3.5L16 6" /></svg>Pagamento único</li>
+              <li><svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10.5l3.5 3.5L16 6" /></svg>Garantia de 7 dias</li>
+              <li><svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10.5l3.5 3.5L16 6" /></svg>Celular e computador</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__halo" aria-hidden="true"></div>
+          <figure class="phone phone--hero">
+            <div class="phone__screen">
+              <img src="assets/app-simulador.webp" width="520" height="1125"
+                   alt="Tela real do Doce Negócio: simulador de preço de venda mostrando custo total por unidade, preço de venda, resultado estimado e margem de lucro estimada, em modo exemplo."
+                   fetchpriority="high" decoding="async">
+            </div>
+            <figcaption class="visually-hidden">Simulador de preço de venda do Doce Negócio (tela real, modo exemplo).</figcaption>
+          </figure>
+          <p class="float-chip float-chip--a" aria-hidden="true">
+            <span class="float-chip__mark">%</span> Margem × Markup lado a lado
+          </p>
+          <p class="float-chip float-chip--b" aria-hidden="true">
+            <span class="float-chip__mark float-chip__mark--sage">✓</span> Avisa quando falta algum custo
+          </p>
+          <p class="stamp stamp--hero">Exemplo ilustrativo — valores fictícios para demonstração</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. IDENTIFICAÇÃO COM AS DORES
+         ========================================================= -->
+    <section class="section section--linen" id="dores" aria-labelledby="dores-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Se você vende doces, talvez reconheça isto</p>
+          <h2 class="section-title" id="dores-title">
+            O doce sai lindo. <em>A conta</em> é que nem sempre fecha.
+          </h2>
+        </header>
+
+        <div class="pain-grid">
+          <article class="pain-card">
+            <span class="pain-card__num" aria-hidden="true">01</span>
+            <h3 class="pain-card__title">Trabalha muito e não sabe se sobrou dinheiro</h3>
+            <p>A semana foi cheia de encomendas, mas no fim do mês fica difícil dizer quanto, de fato, ficou com você.</p>
+          </article>
+          <article class="pain-card">
+            <span class="pain-card__num" aria-hidden="true">02</span>
+            <h3 class="pain-card__title">Confunde Margem com Markup</h3>
+            <p>Multiplicar o custo por 2 parece “100% de lucro”. Na prática, a margem é bem menor — e isso muda o preço.</p>
+          </article>
+          <article class="pain-card">
+            <span class="pain-card__num" aria-hidden="true">03</span>
+            <h3 class="pain-card__title">Esquece embalagem, gás, tempo e taxa</h3>
+            <p>O leite condensado entra na conta. O pote, a colherzinha, o gás, suas horas e a taxa da maquininha, nem sempre.</p>
+          </article>
+          <article class="pain-card">
+            <span class="pain-card__num" aria-hidden="true">04</span>
+            <h3 class="pain-card__title">Planilhas que quebram no celular</h3>
+            <p>Difícil de digitar na tela pequena, uma fórmula apagada sem querer… e a planilha fica esquecida na pasta.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. DEMONSTRAÇÃO INTERATIVA DO APP
+         ========================================================= -->
+    <section class="section" id="demonstracao" aria-labelledby="demo-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow">Veja o aplicativo por dentro</p>
+          <h2 class="section-title" id="demo-title">Telas reais. <em>Do jeito que você vai usar.</em></h2>
+          <p class="section-lead">Toque nas abas para conhecer cada parte do Doce Negócio. Tudo funciona direto no navegador do celular ou do computador.</p>
+        </header>
+
+        <div class="demo" data-demo>
+          <div class="demo__tabs" role="tablist" aria-label="Telas do aplicativo Doce Negócio" aria-orientation="horizontal">
+            <button class="demo-tab" type="button" role="tab" id="tab-simulador" aria-controls="panel-simulador" aria-selected="true" tabindex="0">
+              <span class="demo-tab__num" aria-hidden="true">1</span>
+              <span class="demo-tab__label">Simulador Margem × Markup</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="tab-calculadora" aria-controls="panel-calculadora" aria-selected="false" tabindex="-1">
+              <span class="demo-tab__num" aria-hidden="true">2</span>
+              <span class="demo-tab__label">Calculadora de Custos</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="tab-compras" aria-controls="panel-compras" aria-selected="false" tabindex="-1">
+              <span class="demo-tab__num" aria-hidden="true">3</span>
+              <span class="demo-tab__label">Lista de Compras + Embalagens</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="tab-catalogo" aria-controls="panel-catalogo" aria-selected="false" tabindex="-1">
+              <span class="demo-tab__num" aria-hidden="true">4</span>
+              <span class="demo-tab__label">Catálogo e Receitas Próprias</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="tab-ficha" aria-controls="panel-ficha" aria-selected="false" tabindex="-1">
+              <span class="demo-tab__num" aria-hidden="true">5</span>
+              <span class="demo-tab__label">Ficha-base Editável</span>
+            </button>
+          </div>
+
+          <div class="demo__stage">
+            <!-- Painel 1 -->
+            <div class="demo-panel is-active" role="tabpanel" id="panel-simulador" aria-labelledby="tab-simulador" tabindex="0">
+              <figure class="phone">
+                <div class="phone__screen">
+                  <img src="assets/app-simulador.webp" width="520" height="1125" loading="lazy" decoding="async"
+                       alt="Simulador de preço de venda: campo de preço por unidade, controle deslizante, sugestão de preço por margem desejada e cartões com custo total, resultado estimado e margem estimada.">
+                </div>
+              </figure>
+              <div class="demo-panel__text">
+                <p class="demo-panel__kicker">Tela 1 de 5</p>
+                <h3 class="demo-panel__title">Simulador de preço: Margem × Markup</h3>
+                <p>Mexa no controle ou digite o preço e veja, na hora, o <strong>custo total por unidade</strong> (já com a taxa), o <strong>resultado estimado</strong> por unidade e por lote, a margem e o markup.</p>
+                <p>Quer uma margem específica? Digite a porcentagem e toque em <em>Sugerir preço</em>.</p>
+              </div>
+            </div>
+
+            <!-- Painel 2 -->
+            <div class="demo-panel" role="tabpanel" id="panel-calculadora" aria-labelledby="tab-calculadora" tabindex="0" hidden>
+              <figure class="phone">
+                <div class="phone__screen">
+                  <img src="assets/app-calculadora.webp" width="520" height="1125" loading="lazy" decoding="async"
+                       alt="Calculadora de custos do Doce Negócio com ingredientes, embalagens, mão de obra, perdas, custos indiretos e taxa de pagamento.">
+                </div>
+              </figure>
+              <div class="demo-panel__text">
+                <p class="demo-panel__kicker">Tela 2 de 5</p>
+                <h3 class="demo-panel__title">Calculadora de custos completa</h3>
+                <p>Some <strong>ingredientes, embalagens, mão de obra</strong> (tempo × valor da sua hora), <strong>perdas</strong>, <strong>custos indiretos</strong> como gás e energia e a <strong>taxa de pagamento ou entrega</strong>.</p>
+                <p>Se faltar algum dado, o app mostra <em>Cálculo parcial</em> e não entrega sugestão definitiva com conta incompleta.</p>
+              </div>
+            </div>
+
+            <!-- Painel 3 -->
+            <div class="demo-panel" role="tabpanel" id="panel-compras" aria-labelledby="tab-compras" tabindex="0" hidden>
+              <figure class="phone">
+                <div class="phone__screen">
+                  <img src="assets/app-compras.webp" width="520" height="1125" loading="lazy" decoding="async"
+                       alt="Lista de compras automática do Doce Negócio somando ingredientes e embalagens de produção, com checklist e botão para copiar para o WhatsApp.">
+                </div>
+              </figure>
+              <div class="demo-panel__text">
+                <p class="demo-panel__kicker">Tela 3 de 5</p>
+                <h3 class="demo-panel__title">Lista de compras com embalagens</h3>
+                <p>Escolha quantos lotes vai produzir e o app soma <strong>ingredientes e embalagens de produção</strong> em uma lista única, com checklist para marcar no mercado.</p>
+                <p>Um toque em <em>Copiar para WhatsApp</em> e a lista está pronta para enviar.</p>
+              </div>
+            </div>
+
+            <!-- Painel 4 -->
+            <div class="demo-panel" role="tabpanel" id="panel-catalogo" aria-labelledby="tab-catalogo" tabindex="0" hidden>
+              <figure class="phone">
+                <div class="phone__screen">
+                  <img src="assets/app-catalogo.webp" width="520" height="1125" loading="lazy" decoding="async"
+                       alt="Catálogo de receitas do Doce Negócio com fichas-base editáveis organizadas por categoria e receitas próprias cadastradas.">
+                </div>
+              </figure>
+              <div class="demo-panel__text">
+                <p class="demo-panel__kicker">Tela 4 de 5</p>
+                <h3 class="demo-panel__title">Catálogo e receitas próprias</h3>
+                <p>As <strong>14 fichas-base editáveis</strong> ficam organizadas por formato de venda (No Pote, Na Travessa, Unidade/Caixa e Datas Especiais).</p>
+                <p>E você pode <strong>cadastrar quantas receitas próprias quiser</strong>: criar, editar, duplicar e excluir.</p>
+              </div>
+            </div>
+
+            <!-- Painel 5 -->
+            <div class="demo-panel" role="tabpanel" id="panel-ficha" aria-labelledby="tab-ficha" tabindex="0" hidden>
+              <figure class="phone">
+                <div class="phone__screen">
+                  <img src="assets/app-ficha.webp" width="520" height="1125" loading="lazy" decoding="async"
+                       alt="Ficha-base editável de Pavê de Chocolate no Doce Negócio, com aviso de cálculo parcial e botão para duplicar como receita própria.">
+                </div>
+              </figure>
+              <div class="demo-panel__text">
+                <p class="demo-panel__kicker">Tela 5 de 5</p>
+                <h3 class="demo-panel__title">Ficha-base editável</h3>
+                <p>Cada ficha traz <strong>medidas de referência e modo de preparo</strong> para você começar. Teste na sua cozinha, confira quantidades e rendimento e ajuste o que precisar.</p>
+                <p>Gostou da base? Toque em <em>Duplicar como receita própria</em> e deixe do seu jeito.</p>
+              </div>
+            </div>
+
+            <p class="stamp stamp--demo">Exemplo ilustrativo — valores fictícios para demonstração</p>
+          </div>
+        </div>
+
+        <!-- Faixa de fotos ilustrativas -->
+        <div class="gallery">
+          <div class="gallery__head">
+            <p class="gallery__title"><strong class="num">14</strong> fichas-base editáveis <span class="gallery__plus" aria-hidden="true">+</span> cadastro <em>ilimitado</em> de receitas próprias</p>
+            <p class="gallery__sub">Doces populares para vender o ano todo — e espaço para todas as receitas que já são suas.</p>
+          </div>
+          <ul class="gallery__list">
+            <li class="photo">
+              <img src="assets/foto-palha-italiana.webp" width="640" height="426" loading="lazy" decoding="async" alt="Palha italiana cortada em quadrados sobre mesa de linho.">
+              <span class="badge-illus">Imagem ilustrativa</span>
+              <span class="photo__cap">Palha italiana</span>
+            </li>
+            <li class="photo">
+              <img src="assets/foto-pave-pote.webp" width="640" height="426" loading="lazy" decoding="async" alt="Pavê servido em pote de vidro individual.">
+              <span class="badge-illus">Imagem ilustrativa</span>
+              <span class="photo__cap">Pavê no pote</span>
+            </li>
+            <li class="photo">
+              <img src="assets/foto-pao-de-mel.webp" width="640" height="426" loading="lazy" decoding="async" alt="Pães de mel cobertos com chocolate.">
+              <span class="badge-illus">Imagem ilustrativa</span>
+              <span class="photo__cap">Pão de mel</span>
+            </li>
+            <li class="photo">
+              <img src="assets/foto-panetone.webp" width="640" height="426" loading="lazy" decoding="async" alt="Panetone artesanal sobre a mesa.">
+              <span class="badge-illus">Imagem ilustrativa</span>
+              <span class="photo__cap">Panetone</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="inline-cta">
+          <a class="btn btn--primary" href="#checkout-link" data-checkout-cta="demonstracao">
+              <span class="btn__label">Quero usar o Doce Negócio — <span class="num">R$&nbsp;27,00</span></span>
+            </a>
+          <p class="inline-cta__note">Pagamento único · acesso imediato após a confirmação</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. BENEFÍCIOS E FUNCIONALIDADES
+         ========================================================= -->
+    <section class="section section--linen" id="beneficios" aria-labelledby="beneficios-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">O que muda na sua rotina</p>
+          <h2 class="section-title" id="beneficios-title">Menos chute, <em>mais clareza</em> em cada encomenda.</h2>
+        </header>
+
+        <ol class="steps" aria-label="Como funciona em 4 passos">
+          <li><span class="steps__n">1</span><span><strong>Cadastre uma vez</strong> o preço que você paga no mercado.</span></li>
+          <li><span class="steps__n">2</span><span><strong>Escolha ou crie</strong> a receita com o seu rendimento.</span></li>
+          <li><span class="steps__n">3</span><span><strong>Inclua todos os custos</strong> e simule o preço.</span></li>
+          <li><span class="steps__n">4</span><span><strong>Gere a lista</strong> de compras e envie no WhatsApp.</span></li>
+        </ol>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 7h18M6 7V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v2M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12"/></svg>
+            </div>
+            <h3 class="feature__title">Ingredientes cadastrados uma vez só</h3>
+            <p>Informe o preço do pacote como vem do mercado. O app converte kg em g e L em ml sozinho. Mudou o preço? Atualize em um lugar e todas as receitas acompanham.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg>
+            </div>
+            <h3 class="feature__title">Custo real de cada unidade</h3>
+            <p>Embalagem, tempo de preparo, perdas, gás, energia e taxa de pagamento entram na conta — não só os ingredientes.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 20L20 4"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>
+            </div>
+            <h3 class="feature__title">Margem e Markup sem confusão</h3>
+            <p>O simulador mostra os dois lado a lado e sugere um preço a partir da margem que você deseja, com o resultado estimado por unidade e por lote.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.01"/></svg>
+            </div>
+            <h3 class="feature__title">Alerta de cálculo parcial</h3>
+            <p>Faltou o preço de algum ingrediente? O app avisa e não mostra sugestão definitiva com a conta pela metade.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5h2l2 11h10l2-8H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+            </div>
+            <h3 class="feature__title">Lista de compras pronta</h3>
+            <p>Ingredientes e embalagens somados pelo número de lotes, com checklist e botão para copiar no WhatsApp.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            </div>
+            <h3 class="feature__title">Feito para o celular</h3>
+            <p>Botões grandes, português simples e tutorial guiado de 4 passos no primeiro acesso. Também funciona no computador.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. EXEMPLO ILUSTRATIVO DE PRECIFICAÇÃO
+         ========================================================= -->
+    <section class="section" id="exemplo" aria-labelledby="exemplo-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow">Na ponta do lápis</p>
+          <h2 class="section-title" id="exemplo-title">O mesmo doce, <em>duas contas</em> diferentes.</h2>
+          <p class="stamp stamp--lg">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 14v.01"/></svg>
+            <span>Exemplo ilustrativo — valores fictícios para demonstração</span>
+          </p>
+        </header>
+
+        <div class="compare">
+          <!-- Cenário A -->
+          <article class="scenario scenario--a" aria-labelledby="cen-a-title">
+            <p class="scenario__tag">Cenário A</p>
+            <h3 class="scenario__title" id="cen-a-title">A conta “de cabeça”</h3>
+            <dl class="ledger">
+              <div class="ledger__row"><dt>Ingredientes</dt><dd class="num">R$&nbsp;6,00</dd></div>
+              <div class="ledger__row"><dt>× 2 “para ter lucro”</dt><dd class="num">× 2</dd></div>
+              <div class="ledger__row ledger__row--total"><dt>Preço de venda</dt><dd class="num">R$&nbsp;12,00</dd></div>
+            </dl>
+            <div class="scenario__verdict scenario__verdict--warn">
+              <p class="scenario__quote">Parece “100% de lucro”…</p>
+              <p>Mas isso é um <strong>Markup de 100%</strong>. A <strong>Margem</strong> é de <strong class="num">50%</strong> — e ainda sem contar nenhum outro custo.</p>
+            </div>
+          </article>
+
+          <div class="compare__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+
+          <!-- Cenário B -->
+          <article class="scenario scenario--b" aria-labelledby="cen-b-title">
+            <p class="scenario__tag scenario__tag--sage">Cenário B</p>
+            <h3 class="scenario__title" id="cen-b-title">A conta real no Doce Negócio</h3>
+            <dl class="ledger">
+              <div class="ledger__row"><dt>Ingredientes</dt><dd class="num">R$&nbsp;6,00</dd></div>
+              <div class="ledger__row"><dt>+ Embalagem</dt><dd class="num">R$&nbsp;1,50</dd></div>
+              <div class="ledger__row"><dt>+ Taxa de pagamento (4%)</dt><dd class="num">R$&nbsp;0,48</dd></div>
+              <div class="ledger__row ledger__row--total"><dt>Custo real</dt><dd class="num">R$&nbsp;7,98</dd></div>
+              <div class="ledger__row"><dt>Preço de venda</dt><dd class="num">R$&nbsp;12,00</dd></div>
+            </dl>
+            <div class="scenario__result">
+              <div>
+                <p class="scenario__result-label">Resultado estimado</p>
+                <p class="scenario__result-value num">R$&nbsp;4,02</p>
+              </div>
+              <div>
+                <p class="scenario__result-label">Margem estimada</p>
+                <p class="scenario__result-value num">33,5%</p>
+              </div>
+            </div>
+            <p class="scenario__note">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 14v.01"/></svg>
+              <span>E ainda faltaria somar o <strong>tempo de preparo</strong> e o <strong>gás</strong>!</span>
+            </p>
+          </article>
+        </div>
+
+        <div class="payoff">
+          <p class="payoff__text">
+            No exemplo, a diferença entre o que <em>parecia</em> sobrar (<span class="num">R$&nbsp;6,00</span>) e o resultado estimado
+            (<span class="num">R$&nbsp;4,02</span>) é de <strong class="num">R$&nbsp;1,98 por unidade</strong>. Em uma encomenda de 15 unidades,
+            são <strong class="num">R$&nbsp;29,70</strong> que não apareciam na conta — mais do que o valor do app.
+            Por isso a ferramenta tende a se pagar já nas primeiras encomendas bem precificadas.
+          </p>
+          <p class="payoff__stamp">Exemplo ilustrativo — valores fictícios para demonstração</p>
+        </div>
+
+        <div class="inline-cta">
+          <a class="btn btn--primary" href="#checkout-link" data-checkout-cta="exemplo">
+              <span class="btn__label">Quero fazer a conta certa — <span class="num">R$&nbsp;27,00</span></span>
+            </a>
+          <p class="inline-cta__note">Garantia incondicional de 7 dias</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. OFERTA
+         ========================================================= -->
+    <section class="section section--offer" id="oferta" aria-labelledby="oferta-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow">A oferta, sem letras miúdas</p>
+          <h2 class="section-title" id="oferta-title">Tudo o que você precisa para <em>precificar com clareza</em>.</h2>
+        </header>
+
+        <div class="offer">
+          <article class="offer-card" aria-labelledby="offer-name">
+            <div class="offer-card__top">
+              <h3 class="offer-card__name" id="offer-name">Doce Negócio</h3>
+              <p class="offer-card__desc">Aplicativo web completo de custos, precificação e compras</p>
+
+              <div class="price">
+                <p class="price__value num"><span class="price__currency">R$</span>27<span class="price__cents">,00</span></p>
+                <p class="price__terms">pagamento único · sem mensalidade</p>
+              </div>
+            </div>
+
+            <ul class="check-list">
+              <li>Cadastro de ingredientes com <strong>conversão automática</strong> de unidades (g/kg, ml/L, un)</li>
+              <li><strong>Calculadora completa de custos</strong>: ingredientes, embalagens, mão de obra, perdas, custos indiretos e taxa de pagamento/entrega</li>
+              <li>Alerta de <strong>Cálculo Parcial</strong> quando faltam dados</li>
+              <li><strong>Simulador Margem × Markup</strong> com sugestão de preço e resultado estimado por unidade e por lote</li>
+              <li><strong>Receitas próprias ilimitadas</strong>: criar, editar, duplicar e excluir</li>
+              <li><strong>14 fichas-base editáveis</strong> com modo de preparo documentado</li>
+              <li><strong>Lista de compras automática</strong> com embalagens, checklist e botão Copiar para WhatsApp</li>
+              <li>Tutorial guiado de 4 passos + modo <strong>“Ver exemplo”</strong></li>
+              <li><strong>Backup e restauração</strong> dos seus dados (arquivo JSON)</li>
+            </ul>
+
+            <a class="btn btn--primary btn--lg btn--block" href="#checkout-link" data-checkout-cta="oferta-principal">
+              <span class="btn__label">Quero o Doce Negócio — <span class="num">R$&nbsp;27,00</span></span>
+            </a>
+
+            <p class="offer-card__access">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><path d="M11 2L4 12h5l-1 6 7-10h-5z"/></svg>
+              <span>Acesso imediato após a confirmação do pagamento, pelo navegador do celular ou do computador.</span>
+            </p>
+
+            <div class="guarantee">
+              <div class="guarantee__seal" aria-hidden="true">
+                <span class="guarantee__days num">7</span>
+                <span class="guarantee__label">dias</span>
+              </div>
+              <div>
+                <p class="guarantee__title">Garantia incondicional de 7 dias</p>
+                <p class="guarantee__text">Pelo Código de Defesa do Consumidor (Art. 49). Se não for para você, peça o reembolso pela plataforma dentro do prazo — sem precisar justificar.</p>
+              </div>
+            </div>
+          </article>
+
+          <aside class="bump" aria-labelledby="bump-title">
+            <p class="bump__tag">Opcional no checkout</p>
+            <h3 class="bump__title" id="bump-title">Kit Comercial Editável <span class="bump__price num">+ R$&nbsp;14,90</span></h3>
+            <p class="bump__intro">Um complemento para o passo seguinte: <strong>apresentar seus doces e atender clientes</strong>. Você decide no checkout se quer incluir.</p>
+            <ul class="bump__list">
+              <li><strong>3 modelos de cardápio</strong> editáveis no Canva gratuito</li>
+              <li><strong>Etiquetas e tags</strong> editáveis para potes, caixas e sacolas</li>
+              <li><strong>20 mensagens prontas</strong> para WhatsApp e Instagram</li>
+              <li><strong>Checklist de divulgação local</strong></li>
+            </ul>
+            <p class="bump__note">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.01"/></svg>
+              <span>O aplicativo de <span class="num">R$&nbsp;27,00</span> já vem completo. O kit é só um complemento e não libera nenhuma função extra do app.</span>
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. OBJEÇÕES
+         ========================================================= -->
+    <section class="section section--linen" id="duvidas-comuns" aria-labelledby="objecoes-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Respostas honestas</p>
+          <h2 class="section-title" id="objecoes-title">“Será que é <em>para mim</em>?”</h2>
+        </header>
+
+        <div class="objections">
+          <article class="objection">
+            <h3 class="objection__q">“Não levo jeito com tecnologia nem com planilhas.”</h3>
+            <p>O Doce Negócio foi desenhado para o celular, com botões grandes e português simples. No primeiro acesso, um tutorial de 4 passos mostra o caminho. Você só preenche o preço que paga no mercado — as fórmulas ficam por conta do app.</p>
+          </article>
+          <article class="objection">
+            <h3 class="objection__q">“Funciona no meu celular? E no computador?”</h3>
+            <p>Sim. Ele abre direto no navegador, em Android, iPhone ou computador, sem instalar nada pesado. Para levar seus dados de um aparelho para outro, use o backup em arquivo.</p>
+          </article>
+          <article class="objection">
+            <h3 class="objection__q">“Serve para as minhas receitas ou só para as 14 do app?”</h3>
+            <p>Para todas as suas. Você cadastra receitas próprias do zero, sem limite, ou duplica e adapta qualquer uma das 14 fichas-base editáveis.</p>
+          </article>
+          <article class="objection">
+            <h3 class="objection__q">“Vou ter que pagar mensalidade?”</h3>
+            <p>Não. É <strong>pagamento único de <span class="num">R$&nbsp;27,00</span></strong>, sem assinatura e sem cobranças recorrentes.</p>
+          </article>
+          <article class="objection">
+            <h3 class="objection__q">“Isso serve só para o Natal?”</h3>
+            <p>Não. Ajuda bastante nas encomendas de fim de ano, mas foi feito para o ano inteiro: pedidos da semana, Páscoa, Dia das Mães, aniversários, Dia dos Namorados e festas.</p>
+          </article>
+        </div>
+
+        <div class="inline-cta">
+          <a class="btn btn--primary" href="#checkout-link" data-checkout-cta="objecoes">
+              <span class="btn__label">Quero o Doce Negócio — <span class="num">R$&nbsp;27,00</span></span>
+            </a>
+          <p class="inline-cta__note">Sem mensalidade · garantia de 7 dias</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. FAQ
+         ========================================================= -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <header class="section-head section-head--center">
+          <p class="eyebrow">Perguntas frequentes</p>
+          <h2 class="section-title" id="faq-title">Ficou alguma dúvida?</h2>
+        </header>
+
+        <div class="faq">
+          <details class="faq__item">
+            <summary>Como recebo o acesso depois da compra?</summary>
+            <div class="faq__body">
+              <p>Assim que o pagamento é confirmado, você recebe o link de acesso pelo e-mail informado no checkout. É só abrir no navegador do celular ou do computador.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>Preciso instalar algum aplicativo?</summary>
+            <div class="faq__body">
+              <p>Não. O Doce Negócio é um aplicativo web: funciona direto no navegador (Chrome, Safari, Edge e outros). Se quiser, pode adicionar um atalho à tela inicial do celular.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>Onde meus dados ficam salvos?</summary>
+            <div class="faq__body">
+              <p>No próprio aparelho, no armazenamento local do navegador. Não há cadastro em nuvem obrigatório. Para não perder nada ou trocar de celular, use o botão de <strong>backup</strong>, que gera um arquivo JSON, e depois <strong>restaure</strong> esse arquivo no outro aparelho.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>As receitas já vêm com o preço pronto?</summary>
+            <div class="faq__body">
+              <p>Não — e isso é proposital. O preço dos ingredientes muda de cidade para cidade e de semana para semana. Você informa o valor que paga e o app calcula o seu custo verdadeiro.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>O app diz quanto eu vou ganhar?</summary>
+            <div class="faq__body">
+              <p>Não existe promessa de ganho. O app mostra um <strong>resultado estimado</strong>: o que sobra do preço de venda depois dos custos que você informou. Quanto mais completos os dados, mais fiel a estimativa.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>Tem mensalidade ou taxa escondida?</summary>
+            <div class="faq__body">
+              <p>Não. São <span class="num">R$&nbsp;27,00</span> em pagamento único. O Kit Comercial Editável (<span class="num">+ R$&nbsp;14,90</span>) é opcional e aparece no checkout apenas se você quiser incluir.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>Quais formas de pagamento posso usar?</summary>
+            <div class="faq__body">
+              <p>As opções disponíveis, como Pix e cartão, aparecem na página de pagamento antes de você finalizar.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>Como funciona a garantia de 7 dias?</summary>
+            <div class="faq__body">
+              <p>Você tem 7 dias corridos após a compra para pedir o reembolso, sem justificativa, conforme o Art. 49 do Código de Defesa do Consumidor. O pedido é feito direto pela plataforma de pagamento.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="inline-cta">
+          <a class="btn btn--primary" href="#checkout-link" data-checkout-cta="faq">
+              <span class="btn__label">Quero o Doce Negócio — <span class="num">R$&nbsp;27,00</span></span>
+            </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. TRANSPARÊNCIA TOTAL
+         ========================================================= -->
+    <section class="section section--cocoa" id="transparencia" aria-labelledby="transparencia-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow eyebrow--light">Transparência total</p>
+          <h2 class="section-title section-title--light" id="transparencia-title">O que você leva, <em>exatamente</em>.</h2>
+        </header>
+
+        <div class="clarity-grid">
+          <article class="clarity">
+            <h3 class="clarity__title">Acesso pelo navegador</h3>
+            <p>O Doce Negócio é um aplicativo web. Abre no navegador do celular ou do computador, sem instalar programa e sem loja de aplicativos.</p>
+          </article>
+          <article class="clarity">
+            <h3 class="clarity__title">Dados salvos no seu aparelho</h3>
+            <p>Suas receitas e preços ficam no armazenamento local do navegador (localStorage). Não há nuvem obrigatória. Se limpar os dados do navegador ou trocar de aparelho, use o <strong>backup em JSON</strong> e a <strong>restauração</strong> para manter tudo.</p>
+          </article>
+          <article class="clarity">
+            <h3 class="clarity__title">Fichas-base são ponto de partida</h3>
+            <p>As 14 fichas-base trazem medidas de referência e modo de preparo para você testar e ajustar na sua cozinha. Os preços dos ingredientes não vêm preenchidos: você informa os seus, e enquanto faltar algum dado o app marca <em>Cálculo parcial</em>.</p>
+          </article>
+          <article class="clarity">
+            <h3 class="clarity__title">Resultado estimado, não promessa</h3>
+            <p>O app calcula o <strong>resultado estimado</strong> a partir dos custos que você informa. Ele organiza a conta; vendas e resultados dependem da sua produção, do seu preço e da sua clientela.</p>
+          </article>
+          <article class="clarity">
+            <h3 class="clarity__title">Garantia de 7 dias com reembolso simples</h3>
+            <p>Se não for para você, peça o reembolso pela plataforma de pagamento em até 7 dias corridos após a compra. Sem perguntas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img src="assets/logo-doce-negocio.svg" alt="Doce Negócio" width="280" height="56" loading="lazy" class="site-footer__logo">
+        <p>Confeitaria artesanal com clareza financeira.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Links do rodapé">
+        <a href="#demonstracao">Ver o app</a>
+        <a href="#oferta">Oferta</a>
+        <a href="#faq">Perguntas frequentes</a>
+        <a href="#transparencia">Transparência</a>
+      </nav>
+      <p class="site-footer__legal">
+        Os valores exibidos nesta página são exemplos ilustrativos, com valores fictícios para demonstração. As fotos de doces são imagens ilustrativas.
+        O Doce Negócio é uma ferramenta de organização e cálculo e não garante ganhos financeiros.
+      </p>
+      <p class="site-footer__copy">© 2026 Doce Negócio. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       9. BARRA CTA FIXA (somente mobile)
+       ========================================================= -->
+  <div class="sticky-cta" data-sticky-cta aria-hidden="true">
+    <div class="sticky-cta__info">
+      <span class="sticky-cta__name">Doce Negócio</span>
+      <span class="sticky-cta__price num">R$&nbsp;27,00 <small>pagamento único</small></span>
+    </div>
+    <a class="btn btn--primary btn--sm" href="#checkout-link" data-checkout-cta="barra-mobile" tabindex="-1">Quero o meu</a>
+  </div>
+
+  <!-- Aviso de prévia do checkout -->
+  <div class="toast" role="status" aria-live="polite" data-toast hidden>
+    <svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.01"/></svg>
+    <p class="toast__text">Link de checkout em modo prévia — será conectado após aprovação.</p>
+    <button class="toast__close" type="button" aria-label="Fechar aviso" data-toast-close>×</button>
+  </div>
+</body>
+</html>
