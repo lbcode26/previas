@@ -317,3 +317,54 @@ dialog::backdrop { background: rgba(42,30,23,.5); }
 .shop-sec { margin: 16px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 1rem; color: var(--ink-2); }
 .total-line.sub { font-weight: 600; font-size: .95rem; color: var(--ink-2); border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 8px; }
 [hidden] { display: none !important; }
+
+/* ---------- v3: Como usar, tutorial, fotos das receitas e detalhes técnicos ---------- */
+.help-toggle { flex: none; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink-2); font-weight: 700; font-size: .85rem; white-space: nowrap; }
+.help-toggle:hover { border-color: var(--terra); color: var(--terra-dark); }
+.help-toggle .h-short { display: none; font-family: var(--font-title); font-size: 1.15rem; line-height: 1; }
+
+dialog.tutorial { width: min(440px, calc(100vw - 24px)); background: var(--card); overflow: hidden; }
+.tut { padding: 22px 20px 18px; display: grid; gap: 14px; text-align: center; }
+.tut-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tut-count { font-size: .8rem; font-weight: 700; color: var(--ink-3); letter-spacing: .04em; }
+.tut-skip { min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: var(--ink-3); font-weight: 600; font-size: .88rem; text-decoration: underline; }
+.tut-skip:hover { color: var(--terra-dark); }
+.tut-ico { width: 84px; height: 84px; margin: 4px auto 0; border-radius: 50%; background: var(--terra-soft); display: grid; place-items: center; box-shadow: inset 0 0 0 6px var(--cream); }
+.tut-ico svg { width: 40px; height: 40px; stroke: var(--terra-dark); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tut h2 { font-size: 1.35rem; }
+.tut p { color: var(--ink-2); font-size: .97rem; max-width: 34ch; margin: 0 auto; }
+.tut-dots { display: flex; justify-content: center; gap: 8px; margin: 2px 0; }
+.tut-dots i { width: 8px; height: 8px; border-radius: 999px; background: var(--line); transition: width .2s, background .2s; }
+.tut-dots i.on { width: 22px; background: var(--terra); }
+.tut-nav { display: flex; gap: 10px; }
+.tut-nav .btn { flex: 1; }
+
+.rcard-media { position: relative; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; background: var(--cream-2); margin-bottom: 2px; }
+.rcard-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo-tag { position: absolute; left: 8px; bottom: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(42,30,23,.72); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .02em; line-height: 1.4; }
+.rcard-media.ph { display: grid; place-items: center; align-content: center; gap: 6px; background: linear-gradient(135deg, var(--cream) 0%, var(--terra-soft) 100%); border: 1px dashed #E3CBBB; }
+.rcard-media.ph .ph-mark { width: 56px; height: 56px; border-radius: 50%; background: #fff; color: var(--terra-dark); display: grid; place-items: center; font-family: var(--font-title); font-style: italic; font-weight: 700; font-size: 1.6rem; box-shadow: 0 0 0 6px rgba(255,255,255,.55); }
+.rcard-media.ph .ph-label { font-size: .75rem; font-weight: 700; color: var(--terra-dark); letter-spacing: .06em; text-transform: uppercase; }
+
+.detail-photo { position: relative; margin: 0; aspect-ratio: 3 / 2; max-height: 420px; width: 100%; border-radius: var(--radius); overflow: hidden; background: var(--cream-2); box-shadow: var(--shadow); }
+.detail-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.detail-photo figcaption { position: absolute; left: 10px; bottom: 10px; }
+.detail-photo .photo-tag { position: static; }
+
+.notice.friendly { background: var(--sage-soft); border-color: #BBD8C8; color: #204E37; }
+
+details.tech-details { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+details.tech-details > summary { min-height: 52px; padding: 14px 16px; cursor: pointer; font-weight: 700; color: var(--ink-2); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+details.tech-details > summary::-webkit-details-marker { display: none; }
+details.tech-details > summary::after { content: '+'; font-size: 1.3rem; line-height: 1; color: var(--terra-dark); }
+details.tech-details[open] > summary::after { content: '−'; }
+details.tech-details > summary:focus-visible { outline-offset: -3px; }
+.tech-body { padding: 0 16px 16px; display: grid; gap: 12px; font-size: .92rem; color: var(--ink-2); }
+.tech-body h3 { font-size: .95rem; margin-top: 4px; }
+@media (max-width: 480px) {
+  .help-toggle { width: 44px; padding: 0; }
+  .help-toggle .h-long { display: none; }
+  .help-toggle .h-short { display: inline; }
+  .brand small { display: none; }
+  .tut-nav { flex-wrap: wrap; }
+}

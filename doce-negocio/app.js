@@ -5,7 +5,7 @@
   var D = window.DOCE_DATA;
   var C = window.Calc;
   var KEY = 'doceNegocio.v1'; // mesma chave da v1 para não perder os dados já salvos
-  var STATE_V = 2;
+  var STATE_V = 3; // v3 mantém o mesmo formato da v2 (aceita backups v1, v2 e v3)
   var CATS_APP = ['No Pote', 'Na Travessa', 'Unidade/Caixa', 'Datas Especiais'];
   var CATS = ['Todos'].concat(CATS_APP);
   var RECIPES = D.recipesProf0005;
@@ -48,7 +48,9 @@
   var nf = function (n) { return isNum(n) ? numFmt.format(n) : '—'; };
   var pct = function (n) { return !isNum(n) ? '—' : numFmt.format(Math.round(n * 10) / 10) + '%'; };
   var norm = function (s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
-  var fmtIn = function (n) { return isNum(n) ? String(n).replace('.', ',') : ''; };
+  /* campos: número em pt-BR ("1.234", "12,5") e dinheiro ("1.234,50"); o estado guarda sempre o float exato */
+  var fmtIn = function (n) { return isNum(n) ? C.formatBR(n, 0, 6) : ''; };
+  var fmtMoney = function (n) { return isNum(n) ? C.formatBR(n, 2, 4) : ''; };
   var parseNum = C.parseNum;
   var round2 = function (n) { return Math.round(n * 100) / 100; };
   var uLabel = function (u) { return u === 'l' ? 'L' : (u || ''); };
@@ -77,10 +79,10 @@
   }
   function sigOf(lines) { return lines.map(function (x) { return x.ingredienteId + ':' + x.quantidade; }).join('|'); }
 
-  /** Valida e completa um estado (v1 ou v2) vindo do localStorage ou de um backup. Retorna null se inválido. */
+  /** Valida e completa um estado (v1, v2 ou v3) vindo do localStorage ou de um backup. Retorna null se inválido. */
   function sanitize(s) {
     if (!s || typeof s !== 'object' || !Array.isArray(s.ingredients) || !s.recipes || typeof s.recipes !== 'object') return null;
-    var isV1 = s.v !== STATE_V;
+    var isV1 = !(isNum(s.v) && s.v >= 2); // v2 e v3 têm o mesmo formato; só a v1 passa pela migração
     var base = defaultState();
     var ings = [], ids = {};
     for (var i = 0; i < s.ingredients.length; i++) {
@@ -181,7 +183,7 @@
   var ingMap = function () { var m = {}; S().ingredients.forEach(function (g) { m[g.id] = g; }); return m; };
   var ui = { tab: 'receitas', recipeId: null, calcId: null, editId: null, draft: null, cat: 'Todos', q: '', icat: 'Todas', iq: '', focus: null };
 
-  /* ---------- receitas (curadoria + próprias) ---------- */
+  /* ---------- receitas (fichas-base do catálogo + próprias) ---------- */
   var isOwn = function (id) { return /^own_/.test(String(id)); };
   function ownById(id) { return S().own.filter(function (o) { return o.id === id; })[0] || null; }
   function meta(id) { return RECIPE_BY_ID[id] || ownById(id); }
@@ -199,7 +201,7 @@
     return it.nomeRef || (BASE_ING_BY_ID[it.ingredienteId] && BASE_ING_BY_ID[it.ingredienteId].nome) || 'ingrediente sem cadastro';
   }
   function originBadge(id) {
-    return isOwn(id) ? '<span class="badge own">Receita própria</span>' : '<span class="badge prof">Curadoria PROF-0005</span>';
+    return isOwn(id) ? '<span class="badge own">Receita própria</span>' : '<span class="badge prof">Ficha-base editável</span>';
   }
 
   /* ---------- modo exemplo (valores fictícios, só em memória) ---------- */
@@ -376,11 +378,21 @@
       var rend = rs.rendimento != null && rs.rendimento > 0
         ? '<span class="badge ok">✓ Rendimento: ' + nf(rs.rendimento) + ' ' + esc(r.unidadeRendimento) + '</span>'
         : '<span class="badge todo">Rendimento a informar</span>';
-      return '<button type="button" class="rcard" data-action="open-recipe" data-id="' + esc(r.id) + '" data-cat="' + esc(r.categoriaApp) + '">' +
-        '<div class="badges"><span class="badge cat">' + esc(r.categoriaApp) + '</span>' + originBadge(r.id) + (own ? '' : '<span class="badge review">Sujeita à revisão técnica</span>') + '</div>' +
-        '<h3>' + esc(r.nome) + '</h3><div class="meta">' + (own ? 'Receita própria · ' + plural((rs.ingredientes || []).length, 'ingrediente', 'ingredientes') : esc(r.formatoVenda) + ' · ' + esc(r.profId)) + '</div>' +
+      return '<button type="button" class="rcard" data-action="open-recipe" data-id="' + esc(r.id) + '" data-cat="' + esc(r.categoriaApp) + '">' + cardMedia(r) +
+        '<div class="badges"><span class="badge cat">' + esc(r.categoriaApp) + '</span>' + originBadge(r.id) + '</div>' +
+        '<h3>' + esc(r.nome) + '</h3><div class="meta">' + (own ? 'Receita própria · ' + plural((rs.ingredientes || []).length, 'ingrediente', 'ingredientes') : esc(r.formatoVenda)) + '</div>' +
         '<div class="badges">' + rend + statusBadge(res) + '</div></button>';
     }).join('');
+  }
+
+  /** Topo visual do card: foto ilustrativa (fichas-base) ou cabeçalho tipográfico (receitas próprias). */
+  function cardMedia(r) {
+    if (r.imagem) {
+      return '<div class="rcard-media"><img src="' + esc(r.imagem) + '" alt="" loading="lazy" decoding="async" width="640" height="426">' +
+        '<span class="photo-tag">Imagem ilustrativa</span></div>';
+    }
+    var ini = String(r.nome || '').trim().charAt(0).toUpperCase() || 'R';
+    return '<div class="rcard-media ph" aria-hidden="true"><span class="ph-mark">' + esc(ini) + '</span><span class="ph-label">Receita própria</span></div>';
   }
 
   /* ================= 2. ficha da receita ================= */
@@ -389,15 +401,12 @@
     var info = own
       ? '<div class="card"><div class="kv"><div><b>Categoria</b>' + esc(r.categoriaApp) + '</div><div><b>Rendimento contado em</b>' + esc(r.unidadeRendimento) + '</div></div>' +
         (r.observacoes ? '<p class="small" style="margin-top:12px;white-space:pre-line"><b>Observações:</b> ' + esc(r.observacoes) + '</p>' : '') + '</div>'
-      : '<div class="card"><div class="kv">' +
+      : '<p class="notice friendly"><b>Esta é uma ficha-base editável.</b> Ela traz medidas de referência para você começar. Faça um teste na sua cozinha, confira as quantidades e o rendimento e ajuste o que precisar: tudo aqui pode ser alterado.</p>' +
+        '<div class="card"><div class="kv">' +
         '<div><b>Formato de venda</b>' + esc(r.formatoVenda) + '</div>' +
-        '<div><b>Categoria na curadoria</b>' + esc(r.categoriaProf) + '</div>' +
-        '<div><b>Referência</b>' + esc(r.profId) + ' · canal ' + esc(r.canalReferencia) + '</div>' +
-        '<div><b>Vídeo de origem</b><a class="link" href="' + esc(r.videoReferencia) + '" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a></div>' +
-        '</div>' + (r.referenciaVisual ? '<p class="small muted" style="margin-top:12px"><b>Como aparece no vídeo:</b> ' + esc(r.referenciaVisual) + '</p>' : '') + '</div>' +
-        '<div class="card"><h2>Observações da curadoria</h2><ul class="obs">' +
-        r.observacoesCuradoria.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>' +
-        (rs.revisaoV2 ? '<p class="notice warn" style="margin-top:12px">A ficha original desta receita foi revisada (ingredientes, quantidades e modo de preparo). Você tinha alterado a lista, então mantivemos a sua. Para usar a versão revisada, toque em “Restaurar padrão”.</p>' : '') +
+        '<div><b>Rendimento contado em</b>' + esc(r.unidadeRendimento) + '</div>' +
+        '</div>' +
+        (rs.revisaoV2 ? '<p class="notice warn" style="margin-top:12px">A ficha-base desta receita foi atualizada (ingredientes, quantidades e modo de preparo). Você tinha alterado a lista, então mantivemos a sua. Para usar a versão atualizada, toque em “Restaurar padrão”.</p>' : '') +
         '</div>' +
         (r.pendenciasValidacao && r.pendenciasValidacao.length ? '<div class="card pending"><h2>Pendente de validação prática</h2><p class="hint">O vídeo original não deixa estes pontos claros. Confira na sua cozinha (balança, forma, corte) e ajuste a ficha.</p><ul class="obs">' +
           r.pendenciasValidacao.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></div>' : '');
@@ -406,14 +415,14 @@
       ? '<ol class="steps">' + steps.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol>'
       : (own ? '<p class="muted">Nenhum passo cadastrado. Toque em “Editar receita” para escrever o modo de preparo.</p>'
         : '<p class="notice warn">Pendente de validação prática: o modo de preparo não está escrito na fonte desta receita. Assista ao vídeo de origem e anote o passo a passo.</p>')) +
-      (own ? '' : '<p class="small muted" style="margin-top:10px">Resumo fiel ao vídeo de origem. Temperaturas e tempos variam conforme o seu forno.</p>') + '</div>';
+      (own ? '' : '<p class="small muted" style="margin-top:10px">Passo a passo de referência. Temperaturas e tempos variam conforme o seu forno.</p>') + '</div>';
     var top = own
       ? '<button type="button" class="btn" data-action="rec-edit" data-id="' + esc(id) + '">Editar receita</button>' +
         '<button type="button" class="btn" data-action="rec-dup" data-id="' + esc(id) + '">Duplicar</button>' +
         '<button type="button" class="btn danger" data-action="rec-del" data-id="' + esc(id) + '">Excluir</button>'
       : '<button type="button" class="btn" data-action="rec-dup" data-id="' + esc(id) + '">Duplicar como receita própria</button>';
     return '<button type="button" class="btn ghost back" data-action="back-recipes">← Voltar às receitas</button>' +
-      '<div class="stack">' +
+      '<div class="stack">' + detailPhoto(r) +
       '<div class="detail-head"><div class="badges" id="d-badges">' + detailBadges(id, res) + '</div>' +
       '<h1>' + esc(r.nome) + '</h1></div>' +
       '<div class="row">' + top + '</div>' + info +
@@ -422,20 +431,40 @@
       '<div class="field" style="max-width:320px"><label for="d-rend">Quantos(as) ' + esc(r.unidadeRendimento) + ' rende o lote?</label>' +
       '<input id="d-rend" class="input' + (rs.rendimento ? '' : ' miss') + '" inputmode="decimal" data-field="d-rend" placeholder="Informe o rendimento" value="' + fmtIn(rs.rendimento) + '"></div></div>' +
       '<div class="card"><h2>Ingredientes do lote</h2>' +
-      '<p class="hint">' + (own ? 'Ajuste quantidades e unidades aqui ou em “Editar receita”.' : 'Quantidades vêm da ficha revisada. Você pode ajustar, tirar ou incluir ingredientes.') + ' Unidades aceitas: g, kg, ml, L e un (precisam combinar com a unidade de compra do ingrediente).</p>' +
+      '<p class="hint">' + (own ? 'Ajuste quantidades e unidades aqui ou em “Editar receita”.' : 'As quantidades vêm da ficha-base. Você pode ajustar, tirar ou incluir ingredientes.') + ' Unidades aceitas: g, kg, ml, L e un (precisam combinar com a unidade de compra do ingrediente).</p>' +
       '<div id="d-lines">' + detailLines(id, res) + '</div>' + addLineHtml(rs) +
       (own ? '' : '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-action="reset-recipe">Restaurar padrão</button></div>') + '</div>' +
       '<div class="card"><h2>Embalagem de produção</h2><p class="hint">O que vai em cada unidade vendida. Aparece na lista de compras.</p>' +
       '<div class="row" style="align-items:flex-start"><div class="field" style="flex:2;min-width:200px"><label for="d-embDesc">Descrição curta</label><input id="d-embDesc" class="input" data-field="d-embDesc" maxlength="80" placeholder="Ex.: Pote 200 ml + tampa" value="' + esc(rs.embDesc) + '"></div>' +
-      '<div class="field" style="flex:1;min-width:150px"><label for="d-emb">Custo por unidade</label><div class="input-unit has-pre"><span class="pre">R$</span><input id="d-emb" class="input" inputmode="decimal" data-field="d-emb" placeholder="0,00" value="' + fmtIn(rs.emb) + '"></div></div></div></div>' +
+      '<div class="field" style="flex:1;min-width:150px"><label for="d-emb">Custo por unidade</label><div class="input-unit has-pre"><span class="pre">R$</span><input id="d-emb" class="input" inputmode="decimal" data-field="d-emb" data-fmt="money" placeholder="0,00" value="' + fmtMoney(rs.emb) + '"></div></div></div></div>' +
       prep +
       '<div class="row"><button type="button" class="btn primary" data-action="to-calc" data-id="' + esc(id) + '">Calcular preço desta receita</button>' +
-      '<button type="button" class="btn sage" data-action="to-shop" data-id="' + esc(id) + '">Adicionar à lista de compras</button></div></div>';
+      '<button type="button" class="btn sage" data-action="to-shop" data-id="' + esc(id) + '">Adicionar à lista de compras</button></div>' +
+      (own ? '' : techDetails(r)) + '</div>';
+  }
+  function detailPhoto(r) {
+    if (!r.imagem) return '';
+    return '<figure class="detail-photo"><img src="' + esc(r.imagem) + '" alt="Foto ilustrativa de ' + esc(r.nome) + '" decoding="async" width="640" height="426">' +
+      '<figcaption><span class="photo-tag">Imagem ilustrativa</span></figcaption></figure>';
+  }
+  /** Referências originais da ficha-base, guardadas numa seção recolhível no fim da ficha. */
+  function techDetails(r) {
+    var obs = Array.isArray(r.observacoesCuradoria) ? r.observacoesCuradoria : [];
+    return '<details class="tech-details"><summary>Detalhes técnicos e referência</summary><div class="tech-body">' +
+      '<div class="kv">' +
+      (r.profId ? '<div><b>Código de referência</b>' + esc(r.profId) + '</div>' : '') +
+      (r.categoriaProf ? '<div><b>Categoria de origem</b>' + esc(r.categoriaProf) + '</div>' : '') +
+      (r.canalReferencia ? '<div><b>Canal de referência</b>' + esc(r.canalReferencia) + '</div>' : '') +
+      (r.videoReferencia ? '<div><b>Vídeo original</b><a class="link" href="' + esc(r.videoReferencia) + '" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a></div>' : '') +
+      '</div>' +
+      (r.referenciaVisual ? '<p><b>Como aparece no vídeo:</b> ' + esc(r.referenciaVisual) + '</p>' : '') +
+      (obs.length ? '<div><h3>Observações da ficha</h3><ul class="obs">' + obs.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></div>' : '') +
+      (r.imagem ? '<p class="small muted">A foto do card e do topo desta ficha é uma imagem ilustrativa gerada por IA. Ela não mostra o resultado exato desta receita.</p>' : '') +
+      '</div></details>';
   }
   function detailBadges(id, res) {
     var r = meta(id);
-    return '<span class="badge cat">' + esc(r.categoriaApp) + '</span>' + originBadge(id) +
-      (isOwn(id) ? '' : '<span class="badge review">Sujeita à revisão técnica</span>') + statusBadge(res);
+    return '<span class="badge cat">' + esc(r.categoriaApp) + '</span>' + originBadge(id) + statusBadge(res);
   }
   function unitOptions(sel) {
     return C.UNIT_LIST.map(function (u) { return '<option value="' + u + '"' + (sel === u ? ' selected' : '') + '>' + uLabel(u) + '</option>'; }).join('');
@@ -511,8 +540,8 @@
     return {
       id: id, nome: m.nome, cat: m.categoriaApp, rend: fmtIn(rs.rendimento), urend: m.unidadeRendimento,
       rows: rs.ingredientes.map(function (x) { return { ing: x.ingredienteId, qty: fmtIn(x.quantidade), un: x.unidade, nomeRef: x.nomeRef }; }),
-      embDesc: rs.embDesc || '', emb: fmtIn(rs.emb), passos: m.modoPreparo.join('\n'), obs: m.observacoes,
-      minutos: fmtIn(rs.minutos), perdas: fmtIn(rs.perdas), indiretos: fmtIn(rs.indiretos), taxa: fmtIn(rs.taxa), margem: fmtIn(rs.margem), preco: fmtIn(rs.preco)
+      embDesc: rs.embDesc || '', emb: fmtMoney(rs.emb), passos: m.modoPreparo.join('\n'), obs: m.observacoes,
+      minutos: fmtIn(rs.minutos), perdas: fmtIn(rs.perdas), indiretos: fmtMoney(rs.indiretos), taxa: fmtIn(rs.taxa), margem: fmtIn(rs.margem), preco: fmtMoney(rs.preco)
     };
   }
   function viewEditor() {
@@ -532,7 +561,7 @@
     }).join('');
     var nfld = function (label, name, val, unit, pre, help) {
       return '<div class="field"><label for="ef-' + name + '">' + label + '</label><div class="input-unit' + (pre ? ' has-pre' : '') + '">' + (pre ? '<span class="pre">' + pre + '</span>' : '') +
-        '<input id="ef-' + name + '" class="input" name="' + name + '" inputmode="decimal" value="' + esc(val) + '" placeholder="0">' + (unit ? '<span class="u">' + unit + '</span>' : '') + '</div>' + (help ? '<span class="help">' + help + '</span>' : '') + '</div>';
+        '<input id="ef-' + name + '" class="input" name="' + name + '" inputmode="decimal"' + (pre === 'R$' ? ' data-fmt="money"' : '') + ' value="' + esc(val) + '" placeholder="0">' + (unit ? '<span class="u">' + unit + '</span>' : '') + '</div>' + (help ? '<span class="help">' + help + '</span>' : '') + '</div>';
     };
     return '<button type="button" class="btn ghost back" data-action="ed-cancel">← Cancelar e voltar</button>' +
       '<div class="page-head"><h1>' + (d.id ? 'Editar receita própria' : 'Nova receita própria') + '</h1><p>Preencha o que você já sabe. O que faltar aparece como pendência, e o preço só é sugerido quando tudo estiver completo.</p></div>' +
@@ -627,8 +656,8 @@
     var s = S(), nid = newId('own_');
     var rs = clone(rsOf(id)); delete rs.revisaoV2;
     var obs = isOwn(id) ? src.observacoes
-      : 'Cópia da receita “' + src.nome + '” (' + src.profId + ', Curadoria PROF-0005).' +
-        (src.pendenciasValidacao && src.pendenciasValidacao.length ? '\nPendente de validação prática: ' + src.pendenciasValidacao.join(' ') : '');
+      : 'Cópia editável de “' + src.nome + '”.' +
+        (src.pendenciasValidacao && src.pendenciasValidacao.length ? '\nPontos para conferir na cozinha: ' + src.pendenciasValidacao.join(' ') : '');
     s.own.unshift({
       id: nid, nome: (src.nome + ' (cópia)').slice(0, 120), categoriaApp: src.categoriaApp, unidadeRendimento: src.unidadeRendimento || 'unidades',
       modoPreparo: clone(src.modoPreparo || []), observacoes: obs.slice(0, 2000), origem: id
@@ -689,7 +718,7 @@
       return '<div class="ing-row" data-ing="' + esc(g.id) + '"><div class="top"><div><div class="nm">' + esc(g.nome) + '</div><div class="cat">' + esc(g.categoria) + ' · compra em ' + g.unidade + '</div></div>' +
         '<button type="button" class="btn small" data-action="ing-edit" data-id="' + esc(g.id) + '" aria-label="Editar ' + esc(g.nome) + '">Editar</button></div>' +
         '<div class="fields"><div class="field"><label for="p-' + esc(g.id) + '">Tamanho da embalagem</label><div class="input-unit"><input id="p-' + esc(g.id) + '" class="input" inputmode="decimal" data-field="ing-size" data-id="' + esc(g.id) + '" value="' + fmtIn(g.tamanhoEmbalagem) + '"><span class="u">' + g.unidade + '</span></div></div>' +
-        '<div class="field"><label for="r-' + esc(g.id) + '">Preço pago</label><div class="input-unit has-pre"><span class="pre">R$</span><input id="r-' + esc(g.id) + '" class="input' + (g.precoCompra == null ? ' miss' : '') + '" inputmode="decimal" data-field="ing-price" data-id="' + esc(g.id) + '" placeholder="Informe o preço" value="' + fmtIn(g.precoCompra) + '"></div></div></div>' +
+        '<div class="field"><label for="r-' + esc(g.id) + '">Preço pago</label><div class="input-unit has-pre"><span class="pre">R$</span><input id="r-' + esc(g.id) + '" class="input' + (g.precoCompra == null ? ' miss' : '') + '" inputmode="decimal" data-field="ing-price" data-id="' + esc(g.id) + '" data-fmt="money" placeholder="Informe o preço" value="' + fmtMoney(g.precoCompra) + '"></div></div></div>' +
         '<div class="uc" data-uc="' + esc(g.id) + '">' + ucText(g) + '</div></div>';
     }).join('');
   }
@@ -708,7 +737,7 @@
       '<div class="row" style="align-items:flex-end"><div class="field" style="flex:1;min-width:120px"><label for="f-un">Unidade de compra</label><select id="f-un" class="input" name="unidade">' +
       ['g', 'ml', 'un'].map(function (u) { return '<option' + (g.unidade === u ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select></div>' +
       '<div class="field" style="flex:1;min-width:120px"><label for="f-tam">Tamanho da embalagem</label><input id="f-tam" class="input" name="tam" inputmode="decimal" value="' + fmtIn(g.tamanhoEmbalagem) + '" placeholder="Ex.: 500"></div></div>' +
-      '<div class="field"><label for="f-preco">Preço pago (R$)</label><input id="f-preco" class="input" name="preco" inputmode="decimal" value="' + fmtIn(g.precoCompra) + '" placeholder="Informe o preço"><span class="help">Pode deixar em branco e preencher depois.</span></div>' +
+      '<div class="field"><label for="f-preco">Preço pago (R$)</label><input id="f-preco" class="input" name="preco" inputmode="decimal" data-fmt="money" value="' + fmtMoney(g.precoCompra) + '" placeholder="Informe o preço"><span class="help">Pode deixar em branco e preencher depois.</span></div>' +
       '<p class="notice warn" id="f-err" hidden></p>' +
       '<div class="actions">' + (edit ? '<button type="button" class="btn danger" data-dlg-action="ing-delete">Excluir</button>' : '') +
       '<button type="button" class="btn" data-dlg-action="cancel">Cancelar</button><button type="submit" class="btn primary">Salvar</button></div></form>');
@@ -718,12 +747,12 @@
     openDialog('<h2>Preço de ' + esc(g.nome) + '</h2><p class="muted">Veja na etiqueta ou na nota: quanto custou a embalagem e quanto ela traz.</p>' +
       '<form id="priceForm" data-id="' + esc(id) + '" class="stack" novalidate>' +
       '<div class="field"><label for="pf-tam">Tamanho da embalagem (' + g.unidade + ')</label><input id="pf-tam" class="input" inputmode="decimal" value="' + fmtIn(g.tamanhoEmbalagem) + '"></div>' +
-      '<div class="field"><label for="pf-preco">Preço pago (R$)</label><input id="pf-preco" class="input" inputmode="decimal" placeholder="Informe o preço" value="' + fmtIn(g.precoCompra) + '"></div>' +
+      '<div class="field"><label for="pf-preco">Preço pago (R$)</label><input id="pf-preco" class="input" inputmode="decimal" data-fmt="money" placeholder="Informe o preço" value="' + fmtMoney(g.precoCompra) + '"></div>' +
       '<p class="notice warn" id="pf-err" hidden></p>' +
       '<div class="actions"><button type="button" class="btn" data-dlg-action="cancel">Cancelar</button><button type="submit" class="btn primary">Salvar preço</button></div></form>');
     setTimeout(function () { var el = $('#pf-preco'); if (el) el.focus(); }, 30);
   }
-  /** Receitas (curadoria e próprias) que usam um ingrediente. */
+  /** Receitas (fichas-base e próprias) que usam um ingrediente. */
   function recipesUsing(ingId) {
     return allRecipes().filter(function (r) { var rs = rsOf(r.id); return rs && rs.ingredientes.some(function (x) { return x.ingredienteId === ingId; }); });
   }
@@ -745,12 +774,12 @@
       save(); render(); toast('Ingrediente excluído.' + (usedIn.length ? ' Confira as receitas afetadas.' : ''));
     });
   }
-  /** Restaurar padrão de uma receita da curadoria: recria ingredientes base excluídos (sem preço) e não mexe nos demais. */
+  /** Restaurar padrão de uma ficha-base: recria ingredientes base excluídos (sem preço) e não mexe nos demais. */
   function restoreRecipe(id) {
     var r = RECIPE_BY_ID[id]; if (!r) return;
     var map = ingMap();
     var gone = r.ingredientes.filter(function (i) { return !map[i.ingredienteId]; }).map(function (i) { return BASE_ING_BY_ID[i.ingredienteId]; }).filter(Boolean);
-    confirmBox('Restaurar a ficha original de “' + r.nome + '”? Os ingredientes e as quantidades voltam ao padrão revisado da curadoria. Rendimento, embalagem e preços que você cadastrou não mudam.', 'Restaurar padrão', false,
+    confirmBox('Restaurar a ficha-base original de “' + r.nome + '”? Os ingredientes e as quantidades voltam ao padrão da ficha-base. Rendimento, embalagem e preços que você cadastrou não mudam.', 'Restaurar padrão', false,
       gone.map(function (g) { return 'Será recriado (sem preço): ' + g.nome; })).then(function (ok) {
       if (!ok) return;
       var s = S();
@@ -769,8 +798,8 @@
   function recipeOptions(selId) {
     var opt = function (r) { return '<option value="' + esc(r.id) + '"' + (selId === r.id ? ' selected' : '') + '>' + esc(r.nome) + '</option>'; };
     var own = S().own;
-    return (own.length ? '<optgroup label="Minhas receitas">' + own.map(opt).join('') + '</optgroup>' : '') +
-      '<optgroup label="Curadoria PROF-0005">' + RECIPES.map(opt).join('') + '</optgroup>';
+    return (own.length ? '<optgroup label="Receitas próprias">' + own.map(opt).join('') + '</optgroup>' : '') +
+      '<optgroup label="Fichas-base do catálogo">' + RECIPES.map(opt).join('') + '</optgroup>';
   }
   function viewCalc() {
     var head = '<div class="page-head"><h1>Calculadora de preço</h1><p>Escolha a receita, confira os custos e teste preços de venda. Tudo é calculado na hora, passo a passo.</p></div>' +
@@ -779,13 +808,13 @@
     var id = ui.calcId, r = meta(id), rs = rsOf(id), st = S().settings;
     var fld = function (label, field, val, unit, pre, help, ph) {
       return '<div class="field"><label for="c-' + field + '">' + label + '</label><div class="input-unit' + (pre ? ' has-pre' : '') + '">' + (pre ? '<span class="pre">' + pre + '</span>' : '') +
-        '<input id="c-' + field + '" class="input" inputmode="decimal" data-field="' + field + '" value="' + fmtIn(val) + '" placeholder="' + (ph || '0') + '">' + (unit ? '<span class="u">' + unit + '</span>' : '') + '</div>' +
+        '<input id="c-' + field + '" class="input" inputmode="decimal" data-field="' + field + '"' + (pre === 'R$' ? ' data-fmt="money" value="' + fmtMoney(val) : ' value="' + fmtIn(val)) + '" placeholder="' + (ph || '0') + '">' + (unit ? '<span class="u">' + unit + '</span>' : '') + '</div>' +
         (help ? '<span class="help">' + help + '</span>' : '') + '<span class="field-err" id="err-' + field + '" role="alert" hidden></span></div>';
     };
     return head + '<div class="calc-grid" style="margin-top:16px"><div class="stack">' +
       '<div class="card"><h2>Rendimento do lote</h2><p class="hint">' + esc(isOwn(id) ? 'Quantas unidades o seu lote rende.' : r.notaRendimento) + '</p>' +
       '<div class="field"><label for="c-rend">Quantos(as) ' + esc(r.unidadeRendimento) + ' o lote rende?</label><input id="c-rend" class="input' + (rs.rendimento ? '' : ' miss') + '" inputmode="decimal" data-field="rend" placeholder="Informe o rendimento" value="' + fmtIn(rs.rendimento) + '"><span class="field-err" id="err-rend" role="alert" hidden></span></div>' +
-      '<p class="small muted" style="margin-top:8px">' + originBadge(id) + (isOwn(id) ? '' : ' <span class="badge review">Sujeita à revisão técnica</span>') + ' · <button type="button" class="btn ghost small" data-action="open-recipe" data-id="' + esc(id) + '">Ver ficha da receita</button></p></div>' +
+      '<p class="small muted" style="margin-top:8px">' + originBadge(id) + ' · <button type="button" class="btn ghost small" data-action="open-recipe" data-id="' + esc(id) + '">Ver ficha da receita</button></p></div>' +
       '<div class="card"><h2>Ingredientes do lote</h2><p class="hint">Custo proporcional ao que a receita usa.</p><div id="c-ings"></div></div>' +
       '<div class="card"><h2>Embalagem, mão de obra e outros custos</h2><p class="hint">Preencha o que se aplica. O que ficar em branco conta como zero.</p><div class="cost-blocks">' +
       '<div class="block"><h3><span class="ico">1</span>Embalagem por unidade</h3><div class="fields">' +
@@ -799,7 +828,7 @@
       '</div></div></div>' +
       '<div class="stack sticky"><div id="c-partial"></div><div class="card"><h2>Resumo do custo</h2><div id="c-sum"></div></div>' +
       '<div class="card"><h2>Simulador de preço de venda</h2><p class="hint">Mexa no controle ou digite o preço. Veja o resultado estimado, a margem e o markup mudarem.</p>' +
-      '<div class="sim-controls" id="c-simctl"><div class="field"><label for="c-preco">Preço de venda por unidade</label><div class="input-unit has-pre"><span class="pre">R$</span><input id="c-preco" class="input" inputmode="decimal" data-field="preco" placeholder="Digite o preço" value="' + fmtIn(rs.preco) + '"></div><span class="field-err" id="err-preco" role="alert" hidden></span></div>' +
+      '<div class="sim-controls" id="c-simctl"><div class="field"><label for="c-preco">Preço de venda por unidade</label><div class="input-unit has-pre"><span class="pre">R$</span><input id="c-preco" class="input" inputmode="decimal" data-field="preco" data-fmt="money" placeholder="Digite o preço" value="' + fmtMoney(rs.preco) + '"></div><span class="field-err" id="err-preco" role="alert" hidden></span></div>' +
       '<div><label class="sr-only" for="c-slider">Ajustar preço de venda</label><input id="c-slider" type="range" min="0" max="50" step="0.05" value="' + (rs.preco || 0) + '" data-field="slider"></div>' +
       '<div class="row" style="align-items:flex-end"><div class="field" style="flex:1;min-width:150px"><label for="c-margem">Quero uma margem de</label><div class="input-unit"><input id="c-margem" class="input" inputmode="decimal" data-field="margem" placeholder="Ex.: 40" value="' + fmtIn(rs.margem) + '"><span class="u">%</span></div><span class="field-err" id="err-margem" role="alert" hidden></span></div>' +
       '<button type="button" class="btn" data-action="suggest">Sugerir preço</button></div><div id="c-sugmsg"></div></div>' +
@@ -1083,7 +1112,7 @@
       }
       showSug('');
       d.rs.preco = Math.ceil(chk.price * 100 - 1e-9) / 100; save();
-      $('#c-preco').value = fmtIn(d.rs.preco); updateCalc();
+      $('#c-preco').value = fmtMoney(d.rs.preco); updateCalc();
     },
     'lote+': function (b) { var l = S().shopping.lotes; l[b.dataset.id] = Math.min(99, (l[b.dataset.id] || 0) + 1); save(); render(); },
     'lote-': function (b) { var l = S().shopping.lotes; l[b.dataset.id] = (l[b.dataset.id] || 0) - 1; if (l[b.dataset.id] <= 0) delete l[b.dataset.id]; save(); render(); },
@@ -1116,7 +1145,7 @@
     if (f === 'slider') {
       var p = round2(parseFloat(t.value) || 0);
       rsOf(ui.calcId).preco = p > 0 ? p : null; save();
-      $('#c-preco').value = p > 0 ? fmtIn(p) : ''; showSug(''); updateCalc(); return;
+      $('#c-preco').value = p > 0 ? fmtMoney(p) : ''; showSug(''); updateCalc(); return;
     }
     if (f === 'embDesc') { rsOf(ui.calcId).embDesc = t.value.slice(0, 80); save(); return; }
     if (f === 'hora' || CALC_FIELDS[f]) {
@@ -1154,7 +1183,7 @@
     if (f === 'd-embDesc' && rs) { rs.embDesc = t.value.trim().slice(0, 80); save(); return; }
     if (f === 'd-emb' && rs) {
       var ev = parseNum(t.value);
-      if (t.value.trim() && ev === null) { toast('Custo da embalagem: digite só números, por exemplo 1,50.'); t.value = fmtIn(rs.emb); return; }
+      if (t.value.trim() && ev === null) { toast('Custo da embalagem: digite só números, por exemplo 1,50.'); t.value = fmtMoney(rs.emb); return; }
       rs.emb = ev; save(); return;
     }
     if (f === 'line-qty' && rs) {
@@ -1183,7 +1212,7 @@
         if (!n || n <= 0) { t.value = fmtIn(g.tamanhoEmbalagem); toast('O tamanho da embalagem precisa ser um número maior que zero.'); return; }
         g.tamanhoEmbalagem = n;
       } else {
-        if (t.value.trim() && n === null) { t.value = fmtIn(g.precoCompra); toast('O preço precisa ser um número, por exemplo 12,90.'); return; }
+        if (t.value.trim() && n === null) { t.value = fmtMoney(g.precoCompra); toast('O preço precisa ser um número, por exemplo 12,90.'); return; }
         g.precoCompra = n; t.classList.toggle('miss', n == null);
       }
       save();
@@ -1199,12 +1228,13 @@
       refreshShopProgress();
     }
   });
-  /* normaliza o texto do campo ao sair (ex.: "12.5" → "12,5") */
+  /* formata o texto do campo em pt-BR ao sair (só a exibição; o estado guarda o número exato):
+     dinheiro "1234.5" → "1.234,50"; quantidade "1234" → "1.234"; decimal "12.5" → "12,5" */
   document.addEventListener('focusout', function (e) {
     var t = e.target;
     if (!t.matches || !t.matches('input[inputmode="decimal"]')) return;
     var n = parseNum(t.value);
-    if (t.value.trim() !== '' && n != null) t.value = fmtIn(n);
+    if (t.value.trim() !== '' && n != null) t.value = t.dataset.fmt === 'money' ? fmtMoney(n) : fmtIn(n);
   });
 
   /* ---------- formulários ---------- */
@@ -1243,6 +1273,54 @@
     }
   });
 
+  /* ================= tutorial de primeiro acesso ================= */
+  var TUT_KEY = 'dn_tutorial_v3_seen'; // chave própria: fora do estado, do backup e do modo exemplo
+  var TUT_STEPS = [
+    { t: '1. Cadastre seus ingredientes', p: 'Informe o preço pago e o tamanho da embalagem uma única vez. O app calcula o custo de cada grama ou unidade.', icon: TABS[2].icon },
+    { t: '2. Escolha ou crie suas receitas', p: 'Use as 14 fichas-base editáveis do catálogo ou cadastre suas próprias receitas.', icon: TABS[0].icon },
+    { t: '3. Informe rendimento e custos extras', p: 'Coloque quantas unidades a receita rende, embalagens, seu tempo de preparo, perdas e taxas.', icon: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>' },
+    { t: '4. Simule seu preço e monte as compras', p: 'Descubra o preço de venda (entendendo a diferença entre Margem e Markup) e gere sua lista de compras para o WhatsApp.', icon: TABS[3].icon }
+  ];
+  var tutStep = 0;
+  function tutSeen() { try { return localStorage.getItem(TUT_KEY) === '1'; } catch (e) { return false; } }
+  function tutMarkSeen() { try { localStorage.setItem(TUT_KEY, '1'); } catch (e) { /* sem armazenamento: só não lembra */ } }
+  function tutRender() {
+    var d = $('#tutorial'); if (!d) return;
+    var st = TUT_STEPS[tutStep], last = tutStep === TUT_STEPS.length - 1;
+    d.innerHTML = '<div class="tut">' +
+      '<div class="tut-top"><span class="tut-count" aria-live="polite">' + (tutStep + 1) + ' de ' + TUT_STEPS.length + '</span>' +
+      '<button type="button" class="tut-skip" data-action="tut-close">Pular tutorial</button></div>' +
+      '<div class="tut-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + st.icon + '</svg></div>' +
+      '<h2 id="tut-title">' + esc(st.t) + '</h2><p>' + esc(st.p) + '</p>' +
+      '<div class="tut-dots" aria-hidden="true">' + TUT_STEPS.map(function (_, i) { return '<i' + (i === tutStep ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
+      '<div class="tut-nav">' +
+      (tutStep > 0 ? '<button type="button" class="btn" data-action="tut-prev">Anterior</button>' : '') +
+      (last ? '<button type="button" class="btn primary" data-action="tut-close" id="tut-main">Começar a usar</button>'
+        : '<button type="button" class="btn primary" data-action="tut-next" id="tut-main">Próximo</button>') +
+      '</div></div>';
+    var m = $('#tut-main'); if (m) m.focus();
+  }
+  function tutOpen() {
+    var d = $('#tutorial'); if (!d) return;
+    tutStep = 0; tutRender();
+    if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+    var m = $('#tut-main'); if (m) m.focus();
+  }
+  function tutClose() { var d = $('#tutorial'); tutMarkSeen(); if (d && d.open) d.close(); }
+  actions['tut-open'] = tutOpen;
+  actions['tut-close'] = tutClose;
+  actions['tut-next'] = function () { if (tutStep < TUT_STEPS.length - 1) { tutStep++; tutRender(); } };
+  actions['tut-prev'] = function () { if (tutStep > 0) { tutStep--; tutRender(); } };
+  (function () {
+    var d = $('#tutorial'); if (!d) return;
+    d.addEventListener('close', tutMarkSeen); // Esc também conta como "visto"
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') actions['tut-next']();
+      if (e.key === 'ArrowLeft') actions['tut-prev']();
+    });
+  })();
+
   /* ================= início ================= */
   render();
+  if (!tutSeen()) tutOpen();
 })();

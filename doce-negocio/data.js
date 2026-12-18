@@ -1,4 +1,4 @@
-/* Gerado a partir de data-prof0005.json (curadoria PROF-0005, revisão v2). Não editar os valores à mão. */
+/* Gerado a partir de data-prof0005.json (revisão v3). Não editar os valores à mão. */
 window.DOCE_DATA = {
  "baseIngredients": [
   {
@@ -370,7 +370,7 @@ window.DOCE_DATA = {
    "categoriaApp": "No Pote",
    "categoriaProf": "Bolos, tortas e sobremesas",
    "formatoVenda": "Pote individual ou travessa",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Letícia Sweet Cake",
    "videoReferencia": "https://www.youtube.com/watch?v=hWeaHhsi39g",
    "referenciaVisual": "Pavê em camadas: base de biscoito com creme de chocolate, camada de creme branco e fios de chocolate por cima.",
@@ -458,7 +458,8 @@ window.DOCE_DATA = {
     "Peso da caixinha de leite condensado (o vídeo diz só \"1 caixinha\"; a ficha usa 395 g).",
     "Decoração a gosto (fios de chocolate derretido): quantidade não informada."
    ],
-   "listaIncompletaNaCuradoria": false
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_32.webp"
   },
   {
    "id": "rec_39",
@@ -467,7 +468,7 @@ window.DOCE_DATA = {
    "categoriaApp": "No Pote",
    "categoriaProf": "Bolos, tortas e sobremesas",
    "formatoVenda": "Pote individual ou travessa",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Menino Prendado",
    "videoReferencia": "https://www.youtube.com/watch?v=oS11S-H43pw",
    "referenciaVisual": "Mousse de maracujá cremosa coberta por calda de maracujá com sementes.",
@@ -508,7 +509,7 @@ window.DOCE_DATA = {
      "ingredienteId": "ing_agua",
      "quantidade": 275,
      "unidade": "ml",
-     "nota": "5 colheres (sopa) ≈ 75 ml (gelatina) + 1 xícara de 200 ml (geleia) — conversão PROF-0005"
+     "nota": "5 colheres (sopa) ≈ 75 ml (gelatina) + 1 xícara de 200 ml (geleia) — conversão aproximada de medida caseira"
     },
     {
      "ingredienteId": "ing_maracuja",
@@ -520,7 +521,7 @@ window.DOCE_DATA = {
      "ingredienteId": "ing_acucar_refinado",
      "quantidade": 158,
      "unidade": "g",
-     "nota": "1 xícara de 200 ml ≈ 158 g (geleia) — conversão PROF-0005"
+     "nota": "1 xícara de 200 ml ≈ 158 g (geleia) — conversão aproximada de medida caseira"
     }
    ],
    "modoPreparo": [
@@ -538,7 +539,8 @@ window.DOCE_DATA = {
     "Quantidade de maracujá da geleia: a descrição diz 1 maracujá médio, mas no vídeo ele fala em 2 médios (ou 1 bem grande).",
     "Peso do açúcar (1 xícara de 200 ml) e volume das 5 colheres (sopa) de água: conversões aproximadas, conferir na balança."
    ],
-   "listaIncompletaNaCuradoria": false
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_39.webp"
   },
   {
    "id": "rec_31",
@@ -547,7 +549,7 @@ window.DOCE_DATA = {
    "categoriaApp": "Na Travessa",
    "categoriaProf": "Bolos, tortas e sobremesas",
    "formatoVenda": "Forma inteira ou mini pudim",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Receitas de Pai",
    "videoReferencia": "https://www.youtube.com/watch?v=UDYZqGqOdwA",
    "referenciaVisual": "Pudim de leite condensado desenformado, centro liso e sem furinhos, com calda de caramelo brilhante.",
@@ -582,7 +584,7 @@ window.DOCE_DATA = {
      "ingredienteId": "ing_acucar_refinado",
      "quantidade": 190,
      "unidade": "g",
-     "nota": "1 xícara de 200 ml ≈ 190 g (calda) — conversão PROF-0005"
+     "nota": "1 xícara de 200 ml ≈ 190 g (calda) — conversão aproximada de medida caseira"
     },
     {
      "ingredienteId": "ing_agua",
@@ -607,7 +609,8 @@ window.DOCE_DATA = {
     "Peso de 1 xícara (200 ml) de açúcar: conversão aproximada, conferir na balança.",
     "Peso da caixinha de leite condensado (o vídeo diz só \"1 caixinha\"; a ficha usa 395 g)."
    ],
-   "listaIncompletaNaCuradoria": false
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_31.webp"
   },
   {
    "id": "rec_34",
@@ -616,7 +619,7 @@ window.DOCE_DATA = {
    "categoriaApp": "Na Travessa",
    "categoriaProf": "Bolos, tortas e sobremesas",
    "formatoVenda": "Travessa, forma inteira ou pote",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Nandu Andrade",
    "videoReferencia": "https://www.youtube.com/watch?v=UtEOrkqS-fA",
    "referenciaVisual": "Base de biscoito dourada, recheio claro e cremoso com raspas verdes de limão.",
@@ -639,13 +642,13 @@ window.DOCE_DATA = {
      "ingredienteId": "ing_manteiga",
      "quantidade": 40,
      "unidade": "g",
-     "nota": "3 colheres (sopa) ≈ 40 g, derretida (base) — conversão PROF-0005"
+     "nota": "3 colheres (sopa) ≈ 40 g, derretida (base) — conversão aproximada de medida caseira"
     },
     {
      "ingredienteId": "ing_agua",
      "quantidade": 105,
      "unidade": "ml",
-     "nota": "7 colheres (sopa) ≈ 105 ml (base) — conversão PROF-0005"
+     "nota": "7 colheres (sopa) ≈ 105 ml (base) — conversão aproximada de medida caseira"
     },
     {
      "ingredienteId": "ing_leite_condensado",
@@ -682,7 +685,8 @@ window.DOCE_DATA = {
     "Peso de 3 colheres (sopa) de manteiga e volume de 7 colheres (sopa) de água: conversões aproximadas.",
     "Raspas de limão para finalizar: quantidade não informada."
    ],
-   "listaIncompletaNaCuradoria": false
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_34.webp"
   },
   {
    "id": "rec_35",
@@ -691,7 +695,7 @@ window.DOCE_DATA = {
    "categoriaApp": "Na Travessa",
    "categoriaProf": "Bolos, tortas e sobremesas",
    "formatoVenda": "Torta inteira, fatia ou pote",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Isamara Amâncio",
    "videoReferencia": "https://www.youtube.com/watch?v=j6qMKEB8GtQ",
    "referenciaVisual": "Torta montada em aro com biscoito nas laterais, creme claro por dentro e cobertura de chocolate lisa.",
@@ -789,7 +793,8 @@ window.DOCE_DATA = {
     "Peso de 1 colher (sopa) de azeite e de 1 colher (sopa) de açúcar de confeiteiro (ganache).",
     "1 colher (chá) de essência de baunilha da ganache não tem peso informado."
    ],
-   "listaIncompletaNaCuradoria": false
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_35.webp"
   },
   {
    "id": "rec_27",
@@ -798,7 +803,7 @@ window.DOCE_DATA = {
    "categoriaApp": "Unidade/Caixa",
    "categoriaProf": "Docinhos e presentes",
    "formatoVenda": "Quadradinhos em saquinho ou caixa",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Isamara Amâncio",
    "videoReferencia": "https://www.youtube.com/watch?v=RX_WnfgLYGs",
    "referenciaVisual": "Quadradinhos de palha italiana com pedaços de biscoito visíveis e açúcar fino por cima.",
@@ -855,7 +860,8 @@ window.DOCE_DATA = {
    "pendenciasValidacao": [
     "Açúcar refinado para passar as palhas depois de cortar (opcional): quantidade não informada."
    ],
-   "listaIncompletaNaCuradoria": false
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_27.webp"
   },
   {
    "id": "rec_41",
@@ -864,7 +870,7 @@ window.DOCE_DATA = {
    "categoriaApp": "Unidade/Caixa",
    "categoriaProf": "Bolos, tortas e sobremesas",
    "formatoVenda": "Pedaços embrulhados em papel alumínio",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Letícia Sweet Cake",
    "videoReferencia": "https://www.youtube.com/watch?v=2FBS3_eUGRU",
    "referenciaVisual": "Bolo retangular úmido completamente coberto por coco ralado branco (efeito toalha felpuda).",
@@ -947,7 +953,8 @@ window.DOCE_DATA = {
     "Rendimento: o vídeo não informa em quantos pedaços o bolo é cortado.",
     "Desmoldante para untar o fundo da assadeira: quantidade não informada."
    ],
-   "listaIncompletaNaCuradoria": false
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_41.webp"
   },
   {
    "id": "rec_42",
@@ -956,18 +963,18 @@ window.DOCE_DATA = {
    "categoriaApp": "Unidade/Caixa",
    "categoriaProf": "Clássicos de fim de ano",
    "formatoVenda": "Unidade embalada ou caixa presente",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Letícia Sweet Cake",
    "videoReferencia": "https://www.youtube.com/watch?v=zQKBeKweEVE",
    "referenciaVisual": "Pão de mel redondo de massa escura úmida, recheio de doce de leite e cobertura de chocolate.",
-   "rendimentoVerificado": null,
+   "rendimentoVerificado": 21,
    "unidadeRendimento": "unidades",
-   "notaRendimento": "A descrição do vídeo não informa quantas unidades a receita rende (cita forminha alta de 4 cm de diâmetro). Informe o seu rendimento.",
+   "notaRendimento": "21 unidades registradas no vídeo original usando forminha alta de 6,5 cm × 3,8 cm (~50 ml de massa por forminha). Ajuste se usar outro tamanho.",
    "observacoesCuradoria": [
-    "Ficha revisada na v2 com base na descrição e na transcrição do vídeo original.",
-    "Vídeo sem legenda automática: a ficha foi revisada só pela descrição do vídeo.",
+    "Ficha revisada na v3 com base na descrição e na transcrição completa do vídeo original (Letícia Sweet Cake).",
     "O preço sugerido citado na descrição do vídeo foi ignorado — calcule sempre com os seus preços atuais.",
-    "Na descrição, quem não usar o mix de especiarias pode usar uma pitada (1 g de cada) de cravo, gengibre e noz-moscada em pó."
+    "Na descrição, quem não usar o mix de especiarias pode usar uma pitada (1 g de cada) de cravo, gengibre e noz-moscada em pó.",
+    "Validade citada no vídeo original: 3 a 5 dias em temperatura ambiente bem vedado, ou 7 a 10 dias na geladeira (varia conforme recheio e clima)."
    ],
    "ingredientes": [
     {
@@ -1043,14 +1050,25 @@ window.DOCE_DATA = {
      "nota": "Cobertura fracionada (no vídeo: sabor blend) — peso não informado no vídeo"
     }
    ],
-   "modoPreparo": [],
-   "pendenciasValidacao": [
-    "Rendimento: a descrição do vídeo não informa quantas unidades a receita rende.",
-    "Peso do doce de leite do recheio e da cobertura fracionada (não informados).",
-    "Leite: a descrição informa 240 g; a ficha registra 240 ml — conferir na balança.",
-    "Modo de preparo: não está escrito na descrição e o vídeo não tem legenda. Anote o passo a passo assistindo ao vídeo."
+   "modoPreparo": [
+    "Misture à mão (ou bata no liquidificador por 1 a 2 minutos) os ovos, o leite em temperatura ambiente, o mel, o açúcar mascavo, a margarina sem sal (em ponto de pomada se misturar à mão), o mix de especiarias, a canela e o cacau em pó peneirado até ficar homogêneo.",
+    "Peneire a farinha de trigo sobre a mistura e incorpore bem.",
+    "Adicione o fermento químico em pó por último e misture apenas até incorporar (a massa encorpa e fica aerada como uma mousse).",
+    "Unte forminhas altas de pão de mel (6,5 cm de diâmetro × 3,8 cm de altura no vídeo) com desmoldante e distribua a massa sempre abaixo da metade da altura (cerca de 50 ml ou 1/4 de xícara por forminha).",
+    "Asse em forno preaquecido a 180 °C por cerca de 25 minutos, até firmar no topo e o palito sair limpo. Se sobrar massa entre fornadas, cubra com filme plástico e leve à geladeira até a próxima fornada.",
+    "Desenforme ainda morno passando uma faquinha na borda e deixe esfriar completamente sobre uma grade para não acumular umidade.",
+    "Depois de totalmente frios, corte cada pão de mel ao meio e recheie com doce de leite firme usando saco de confeitar (sem encostar demais nas bordas), pressionando a outra metade por cima e nivelando as laterais.",
+    "Derreta a cobertura fracionada (sabor blend ou meio amargo) no micro-ondas de 30 em 30 segundos, mexendo nos intervalos, sem deixar entrar umidade nem superaquecer.",
+    "Banhe cada pão de mel com garfo de banho, batendo levemente para retirar o excesso, coloque sobre tapete de silicone ou papel-manteiga e leve à geladeira até a casquinha secar (verifique se a base ficou bem vedada).",
+    "Se desejar, faça riscos decorativos antes de secar, apare as rebarbas com faca levemente aquecida e embale bem vedado (no vídeo, filme plástico por dentro e saquinho de celofane por fora)."
    ],
-   "listaIncompletaNaCuradoria": false
+   "pendenciasValidacao": [
+    "Peso do doce de leite do recheio e da cobertura fracionada (o vídeo não informa as gramas exatas por lote — informe conforme a sua produção).",
+    "Leite: a descrição informa 240 g; a ficha registra 240 ml — conferir na balança.",
+    "Rendimento de referência: 21 unidades na forminha de 6,5 × 3,8 cm; ajuste se usar outro tamanho de forma."
+   ],
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_42.webp"
   },
   {
    "id": "rec_13",
@@ -1059,7 +1077,7 @@ window.DOCE_DATA = {
    "categoriaApp": "Unidade/Caixa",
    "categoriaProf": "Biscoitos e cookies",
    "formatoVenda": "Unidade (100 g) ou caixa",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Dika da Naka",
    "videoReferencia": "https://www.youtube.com/watch?v=G4wcO8oCXUs",
    "referenciaVisual": "Alfajores com duas camadas claras, doce de leite no meio e cobertura de chocolate.",
@@ -1142,7 +1160,8 @@ window.DOCE_DATA = {
    "pendenciasValidacao": [
     "Espessura da massa: a transcrição do vídeo não deixa claro (parece ser cerca de meio centímetro) — conferir no vídeo."
    ],
-   "listaIncompletaNaCuradoria": false
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_13.webp"
   },
   {
    "id": "rec_19",
@@ -1151,7 +1170,7 @@ window.DOCE_DATA = {
    "categoriaApp": "Unidade/Caixa",
    "categoriaProf": "Docinhos e presentes",
    "formatoVenda": "Saquinho, potinho ou caixinha",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Dika da Naka",
    "videoReferencia": "https://www.youtube.com/watch?v=_LyxNQawT5w",
    "referenciaVisual": "Biscoitinhos redondos claros unidos dois a dois com recheio vermelho de goiabada nas laterais.",
@@ -1215,7 +1234,8 @@ window.DOCE_DATA = {
     "Açúcar para empanar os casadinhos (\"a gosto\"): quantidade não informada.",
     "Água extra do recheio: o vídeo diz para ir acrescentando se precisar."
    ],
-   "listaIncompletaNaCuradoria": false
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_19.webp"
   },
   {
    "id": "rec_01",
@@ -1224,7 +1244,7 @@ window.DOCE_DATA = {
    "categoriaApp": "Unidade/Caixa",
    "categoriaProf": "Biscoitos e cookies",
    "formatoVenda": "Saquinho, pote ou lata presente",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Isamara Amâncio",
    "videoReferencia": "https://www.youtube.com/watch?v=hgQ7BjI_6ho",
    "referenciaVisual": "Biscoitos amanteigados redondos, dourado-claros e de bordas levemente mais escuras, secos e crocantes.",
@@ -1294,7 +1314,8 @@ window.DOCE_DATA = {
     "Peso de 1/2 colher (chá) de essência de baunilha e de 1/4 de colher (chá) de sal.",
     "Manteiga e farinha para untar a assadeira: quantidade não informada."
    ],
-   "listaIncompletaNaCuradoria": false
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_01.webp"
   },
   {
    "id": "rec_12",
@@ -1303,7 +1324,7 @@ window.DOCE_DATA = {
    "categoriaApp": "Unidade/Caixa",
    "categoriaProf": "Biscoitos e cookies",
    "formatoVenda": "Saquinho ou pote",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Isamara Amâncio",
    "videoReferencia": "https://www.youtube.com/watch?v=v2wFH2Wbs0k",
    "referenciaVisual": "Biscoitos dobrados em meia-lua com goiabada vermelha aparecendo na dobra, dourado-claros.",
@@ -1372,7 +1393,8 @@ window.DOCE_DATA = {
     "Peso total da goiabada do recheio (não informado).",
     "Rendimento aproximado: o vídeo fala em \"mais ou menos 50\" biscoitos."
    ],
-   "listaIncompletaNaCuradoria": false
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_12.webp"
   },
   {
    "id": "rec_36",
@@ -1381,7 +1403,7 @@ window.DOCE_DATA = {
    "categoriaApp": "Datas Especiais",
    "categoriaProf": "Bolos, tortas e sobremesas",
    "formatoVenda": "Encomenda inteira (ceias e datas comemorativas)",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Receitas",
    "videoReferencia": "https://www.youtube.com/watch?v=kvnMinT_nts",
    "referenciaVisual": "Fatia retangular de torta de nozes: massa de nozes, camada de baba de moça e cobertura alta de merengue.",
@@ -1411,19 +1433,19 @@ window.DOCE_DATA = {
      "ingredienteId": "ing_acucar_refinado",
      "quantidade": 807,
      "unidade": "g",
-     "nota": "2 xícaras ≈ 380 g (massa) + 3/4 xícara ≈ 142 g (recheio) + 1 e 1/2 xícara ≈ 285 g (cobertura) — conversão PROF-0005"
+     "nota": "2 xícaras ≈ 380 g (massa) + 3/4 xícara ≈ 142 g (recheio) + 1 e 1/2 xícara ≈ 285 g (cobertura) — conversão aproximada de medida caseira"
     },
     {
      "ingredienteId": "ing_farinha_rosca",
      "quantidade": 38,
      "unidade": "g",
-     "nota": "5 colheres (sopa) ≈ 38 g (massa) — conversão PROF-0005"
+     "nota": "5 colheres (sopa) ≈ 38 g (massa) — conversão aproximada de medida caseira"
     },
     {
      "ingredienteId": "ing_agua",
      "quantidade": 240,
      "unidade": "ml",
-     "nota": "1 xícara ≈ 240 ml (recheio) — conversão PROF-0005"
+     "nota": "1 xícara ≈ 240 ml (recheio) — conversão aproximada de medida caseira"
     },
     {
      "ingredienteId": "ing_leite_coco",
@@ -1451,7 +1473,8 @@ window.DOCE_DATA = {
     "Pesos do açúcar (xícaras), da farinha de rosca (colheres) e da água (xícara): conversões aproximadas, conferir na balança.",
     "Manteiga e farinha de trigo para untar e polvilhar as assadeiras: quantidade não informada."
    ],
-   "listaIncompletaNaCuradoria": false
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_36.webp"
   },
   {
    "id": "rec_43",
@@ -1460,7 +1483,7 @@ window.DOCE_DATA = {
    "categoriaApp": "Datas Especiais",
    "categoriaProf": "Clássicos de fim de ano",
    "formatoVenda": "Unidade presenteável (fim de ano)",
-   "statusRevisao": "Sujeita à revisão técnica",
+   "statusRevisao": "Ficha-base editável",
    "canalReferencia": "Isamara Amâncio",
    "videoReferencia": "https://www.youtube.com/watch?v=-wxsyAZOUwI",
    "referenciaVisual": "Panetone alto e dourado em forminha de papel, miolo aberto e macio com gotas de chocolate.",
@@ -1566,7 +1589,8 @@ window.DOCE_DATA = {
     "Manteiga colocada no corte de cada panetone antes de assar: o vídeo fala em colher (chá) e em colher (sopa) rasa, sem peso.",
     "Óleo para untar a bancada: quantidade não informada."
    ],
-   "listaIncompletaNaCuradoria": false
+   "listaIncompletaNaCuradoria": false,
+   "imagem": "imagens/rec_43.webp"
   }
  ]
 };

@@ -6,26 +6,52 @@
   var num = function (v) { return has(v) ? v : 0; };
 
   /* ---------------- números ---------------- */
+  var RE_BR_COMMA = /^(\d{1,3}(\.\d{3})+|\d*),\d*$/;   // "1.234,50", "12,5", ",5", "12,"
+  var RE_BR_THOUSANDS = /^[1-9]\d{0,2}(\.\d{3})+$/;     // "1.234", "10.000", "1.250.000"
+  var RE_DOT_DECIMAL = /^(\d+\.\d+|\.\d+)$/;           // "12.5", "0.125", ".5"
+  var RE_INT = /^\d+$/;
   /**
-   * Lê número digitado no formato brasileiro ou com ponto.
-   * Aceita "12", "12,5", "12.5", "1.234,50", "1.234.567", ",5" e prefixo "R$" / sufixo "%".
+   * Lê número digitado no padrão brasileiro (ou com ponto decimal simples).
+   * - Com vírgula: pontos são milhar ("1.234,50" → 1234.5; "0,5" → 0.5; ",5" → 0.5).
+   * - Sem vírgula e com ponto: agrupamento de milhar válido ("1.234", "10.000") → milhar;
+   *   senão decimal simples ("12.5", "0.125"); múltiplos pontos malformados ("1.2.34") → null.
+   * - Aceita prefixo "R$", sufixo "%", espaços e NBSP.
    * Vazio, texto, NaN, Infinity ou negativo → null.
    */
   function parseNum(v) {
     if (typeof v === 'number') return has(v) && v >= 0 ? v : null;
-    var s = String(v == null ? '' : v).replace(/R\$|%|\s/gi, '');
-    if (!s || /^-/.test(s)) return null;
+    var s = String(v == null ? '' : v).replace(/R\$|%|[\s\u00A0]/gi, '');
+    if (!s || s.charAt(0) === '-') return null;
     if (s.indexOf(',') >= 0) {
-      if (!/^(\d{1,3}(\.\d{3})+|\d*)(,\d*)?$/.test(s) || !/\d/.test(s)) return null;
+      if (!RE_BR_COMMA.test(s) || !/\d/.test(s)) return null;
       s = s.replace(/\./g, '').replace(',', '.');
-    } else if (/^\d{1,3}(\.\d{3}){2,}$/.test(s)) {
-      s = s.replace(/\./g, '');
-    } else if (!/^(\d+(\.\d*)?|\.\d+)$/.test(s)) {
+      if (s.charAt(s.length - 1) === '.') s = s.slice(0, -1);
+      if (s.charAt(0) === '.') s = '0' + s;
+    } else if (s.indexOf('.') >= 0) {
+      if (RE_BR_THOUSANDS.test(s)) s = s.replace(/\./g, '');
+      else if (!RE_DOT_DECIMAL.test(s)) return null;
+    } else if (!RE_INT.test(s)) {
       return null;
     }
     var n = Number(s);
     return has(n) && n >= 0 ? n : null;
   }
+
+  /* formatação pt-BR (cache dos formatadores por combinação de casas decimais) */
+  var fmtCache = {};
+  /** Formata número em pt-BR com separador de milhar. decMin/decMax: casas decimais. Inválido → ''. */
+  function formatBR(n, decMin, decMax) {
+    if (!has(n)) return '';
+    var a = has(decMin) ? Math.max(0, Math.min(20, decMin)) : 0;
+    var b = has(decMax) ? Math.max(a, Math.min(20, decMax)) : Math.max(a, 2);
+    var k = a + ':' + b;
+    if (!fmtCache[k]) fmtCache[k] = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: a, maximumFractionDigits: b, useGrouping: true });
+    return fmtCache[k].format(n);
+  }
+  /** Valor monetário sem símbolo: 1234.5 → "1.234,50". */
+  function formatMoneyBR(n) { return formatBR(n, 2, 2); }
+  /** Valor monetário com símbolo: 1234.5 → "R$ 1.234,50". Inválido → '—'. */
+  function formatBRL(n) { return has(n) ? (n < 0 ? '-R$ ' + formatMoneyBR(-n) : 'R$ ' + formatMoneyBR(n)) : '—'; }
 
   var PCT_MAX = 95;
   /** Percentual seguro entre 0 e 95. Valor inválido → 0. */
@@ -191,7 +217,7 @@
   }
 
   var api = {
-    parseNum: parseNum, clampPct: clampPct, PCT_MAX: PCT_MAX,
+    parseNum: parseNum, formatBR: formatBR, formatMoneyBR: formatMoneyBR, formatBRL: formatBRL, clampPct: clampPct, PCT_MAX: PCT_MAX,
     UNIT_LIST: UNIT_LIST, normUnit: normUnit, convert: convert, compatible: compatible,
     unitCost: unitCost, analyzeLine: analyzeLine, compute: compute,
     suggestCheck: suggestCheck, suggestPrice: suggestPrice, shopping: shopping

@@ -21,16 +21,18 @@
       <div class="appbar-in">
         <div class="brand"><span class="brand-mark" aria-hidden="true">d</span><span>Doce Negócio<small>custo, preço e compras</small></span></div>
         <nav class="topnav" id="topnav" aria-label="Seções do aplicativo"></nav>
+        <button type="button" class="help-toggle" data-action="tut-open" aria-label="Como usar o aplicativo"><span class="h-long">Como usar</span><span class="h-short" aria-hidden="true">?</span></button>
         <button type="button" class="demo-toggle" data-action="demo-on" aria-label="Testar com exemplo ilustrativo"><span class="d-long">Testar com exemplo ilustrativo</span><span class="d-short" aria-hidden="true">Ver exemplo</span></button>
       </div>
     </header>
   </div>
 
   <main id="app" tabindex="-1"></main>
-  <p class="foot">Valores e medidas das receitas vêm da curadoria PROF-0005 e estão sujeitos à revisão técnica. Os preços são os que você cadastrar. Seus dados ficam só neste aparelho.</p>
+  <p class="foot">As fichas-base vêm com medidas de referência para você revisar e ajustar na sua cozinha. Os preços são os que você cadastrar. Seus dados ficam salvos neste aparelho.</p>
 
   <nav class="tabbar" id="tabbar" aria-label="Navegação principal"></nav>
   <dialog id="dlg"></dialog>
+  <dialog id="tutorial" class="tutorial" aria-labelledby="tut-title"></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
